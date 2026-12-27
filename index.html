@@ -1,108 +1,108 @@
-<!DOCTYPE html>   
-<html lang="en">   
-<head>   
-<meta charset="UTF-8" />   
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />   
-<title>Dead Horizon Ã Â¢Ã Â Ã Â 3D Voxel Survival Demo</title>   
-<style>   
-* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }   
-html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1f24; font-family: system-ui, -apple-system, sans-serif; color: #fff; }   
-#canvas-wrap { position: fixed; inset: 0; }   
-#hud { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }   
+\<\!DOCTYPE html\>   
+\<html lang="en"\>   
+\<head\>   
+\<meta charset="UTF-8" /\>   
+\<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /\>   
+\<title\>Dead Horizon Ã Â¢Ã Â Ã Â 3D Voxel Survival Demo\</title\>   
+\<style\>   
+\* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }   
+html, body { width: 100%; height: 100%; overflow: hidden; background: \#1a1f24; font-family: system-ui, -apple-system, sans-serif; color: \#fff; }   
+\#canvas-wrap { position: fixed; inset: 0; }   
+\#hud { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }   
 .hud-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }   
 .panel { background: rgba(12, 16, 20, 0.72); border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 8px 12px; backdrop-filter: blur(4px); }   
-.bar-wrap { width: 140px; height: 10px; background: #333; border-radius: 5px; overflow: hidden; margin-top: 4px; }   
+.bar-wrap { width: 140px; height: 10px; background: \#333; border-radius: 5px; overflow: hidden; margin-top: 4px; }   
 .bar-fill { height: 100%; transition: width 0.15s; }   
-#hp-fill { background: linear-gradient(90deg, #e53935, #ff7043); width: 100%; }   
-#stam-fill { background: linear-gradient(90deg, #fbc02d, #ffee58); width: 100%; }   
+\#hp-fill { background: linear-gradient(90deg, \#e53935, \#ff7043); width: 100%; }   
+\#stam-fill { background: linear-gradient(90deg, \#fbc02d, \#ffee58); width: 100%; }   
 .stats { font-size: 13px; line-height: 1.5; }   
-.stats b { color: #ffca28; }   
-#mute-btn { pointer-events: auto; margin-top: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; border-radius: 6px; border: 1px solid rgba(255,255,255,0.28); background: rgba(20, 26, 32, 0.88); color: #fff; cursor: pointer; }   
-#mute-btn:hover { background: rgba(55, 71, 79, 0.95); }   
-#mute-btn.muted { background: rgba(183, 28, 28, 0.75); border-color: rgba(239, 83, 80, 0.8); }   
-#crosshair { position: fixed; top: 50%; left: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%); pointer-events: none; }   
-#crosshair::before, #crosshair::after { content: ''; position: absolute; background: rgba(255,255,255,0.85); }   
-#crosshair::before { left: 6px; top: 0; width: 2px; height: 14px; }   
-#crosshair::after { top: 6px; left: 0; width: 14px; height: 2px; }   
-#craft-bar { pointer-events: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }   
-.btn { background: rgba(20, 26, 32, 0.88); color: #fff; border: 1px solid rgba(255,255,255,0.28); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }   
+.stats b { color: \#ffca28; }   
+\#mute-btn { pointer-events: auto; margin-top: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; border-radius: 6px; border: 1px solid rgba(255,255,255,0.28); background: rgba(20, 26, 32, 0.88); color: \#fff; cursor: pointer; }   
+\#mute-btn:hover { background: rgba(55, 71, 79, 0.95); }   
+\#mute-btn.muted { background: rgba(183, 28, 28, 0.75); border-color: rgba(239, 83, 80, 0.8); }   
+\#crosshair { position: fixed; top: 50%; left: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%); pointer-events: none; }   
+\#crosshair::before, \#crosshair::after { content: ''; position: absolute; background: rgba(255,255,255,0.85); }   
+\#crosshair::before { left: 6px; top: 0; width: 2px; height: 14px; }   
+\#crosshair::after { top: 6px; left: 0; width: 14px; height: 2px; }   
+\#craft-bar { pointer-events: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }   
+.btn { background: rgba(20, 26, 32, 0.88); color: \#fff; border: 1px solid rgba(255,255,255,0.28); border-radius: 6px; padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }   
 .btn:hover { background: rgba(55, 71, 79, 0.95); }   
 .btn:active { transform: scale(0.96); }   
 .btn.disabled { opacity: 0.45; }   
-#overlay { position: fixed; inset: 0; background: rgba(10, 14, 18, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 10; }   
-#overlay h1 { font-size: 36px; letter-spacing: 2px; color: #ff7043; margin-bottom: 8px; text-transform: uppercase; }   
-#overlay p { max-width: 480px; font-size: 14px; color: #cfd8dc; line-height: 1.5; margin-bottom: 18px; }   
-#error-banner { display: none; max-width: 520px; background: rgba(183, 28, 28, 0.92); border: 1px solid #ef5350; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px; line-height: 1.45; color: #fff; }   
-#start-btn { background: #ff5722; border: none; color: #fff; padding: 12px 28px; font-size: 16px; font-weight: 700; border-radius: 8px; cursor: pointer; }   
-#start-btn:hover { background: #f4511e; }   
-#start-btn:disabled { opacity: 0.55; cursor: not-allowed; }   
-#msg { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); padding: 6px 14px; border-radius: 20px; font-size: 13px; color: #ffecb3; opacity: 0; transition: opacity 0.25s; pointer-events: none; z-index: 5; }   
-#touch-controls { display: none; position: fixed; bottom: 72px; left: 12px; right: 12px; justify-content: space-between; pointer-events: none; }   
+\#overlay { position: fixed; inset: 0; background: rgba(10, 14, 18, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 10; }   
+\#overlay h1 { font-size: 36px; letter-spacing: 2px; color: \#ff7043; margin-bottom: 8px; text-transform: uppercase; }   
+\#overlay p { max-width: 480px; font-size: 14px; color: \#cfd8dc; line-height: 1.5; margin-bottom: 18px; }   
+\#error-banner { display: none; max-width: 520px; background: rgba(183, 28, 28, 0.92); border: 1px solid \#ef5350; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px; line-height: 1.45; color: \#fff; }   
+\#start-btn { background: \#ff5722; border: none; color: \#fff; padding: 12px 28px; font-size: 16px; font-weight: 700; border-radius: 8px; cursor: pointer; }   
+\#start-btn:hover { background: \#f4511e; }   
+\#start-btn:disabled { opacity: 0.55; cursor: not-allowed; }   
+\#msg { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); padding: 6px 14px; border-radius: 20px; font-size: 13px; color: \#ffecb3; opacity: 0; transition: opacity 0.25s; pointer-events: none; z-index: 5; }   
+\#touch-controls { display: none; position: fixed; bottom: 72px; left: 12px; right: 12px; justify-content: space-between; pointer-events: none; }   
 .dpad { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; pointer-events: auto; }   
-.tbtn { width: 44px; height: 44px; border-radius: 8px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; }   
-@media (pointer: coarse) { #touch-controls { display: flex; } }   
-</style>   
-</head>   
-<body>   
-<div id="canvas-wrap"></div>   
-<div id="crosshair"></div>   
-<div id="msg"></div>   
+.tbtn { width: 44px; height: 44px; border-radius: 8px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: \#fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; }   
+@media (pointer: coarse) { \#touch-controls { display: flex; } }   
+\</style\>   
+\</head\>   
+\<body\>   
+\<div id="canvas-wrap"\>\</div\>   
+\<div id="crosshair"\>\</div\>   
+\<div id="msg"\>\</div\>   
   
-<div id="hud">   
-<div class="hud-row">   
-<div class="panel">   
-<div style="font-size:12px;">HP <span id="hp-txt">100</span>/100</div>   
-<div class="bar-wrap"><div id="hp-fill" class="bar-fill"></div></div>   
-<div style="font-size:12px;margin-top:6px;">Stamina</div>   
-<div class="bar-wrap"><div id="stam-fill" class="bar-fill"></div></div>   
-</div>   
-<div class="panel stats" style="text-align:right;">   
-<div>Wave: <b id="wave-txt">1</b> | Kills: <b id="kills-txt">0</b></div>   
-<div>Wood: <b id="wood-txt">0</b> | Stone: <b id="stone-txt">0</b> | Scrap: <b id="scrap-txt">0</b></div>   
-<div>Weapon: <b id="weapon-txt">Fists (15 dmg)</b></div>   
-<button id="mute-btn" type="button" aria-label="Toggle Sound">Sound On [M]</button>   
-</div>   
-</div>   
+\<div id="hud"\>   
+\<div class="hud-row"\>   
+\<div class="panel"\>   
+\<div style="font-size:12px;"\>HP \<span id="hp-txt"\>100\</span\>/100\</div\>   
+\<div class="bar-wrap"\>\<div id="hp-fill" class="bar-fill"\>\</div\>\</div\>   
+\<div style="font-size:12px;margin-top:6px;"\>Stamina\</div\>   
+\<div class="bar-wrap"\>\<div id="stam-fill" class="bar-fill"\>\</div\>\</div\>   
+\</div\>   
+\<div class="panel stats" style="text-align:right;"\>   
+\<div\>Wave: \<b id="wave-txt"\>1\</b\> | Kills: \<b id="kills-txt"\>0\</b\>\</div\>   
+\<div\>Wood: \<b id="wood-txt"\>0\</b\> | Stone: \<b id="stone-txt"\>0\</b\> | Scrap: \<b id="scrap-txt"\>0\</b\>\</div\>   
+\<div\>Weapon: \<b id="weapon-txt"\>Fists (15 dmg)\</b\>\</div\>   
+\<button id="mute-btn" type="button" aria-label="Toggle Sound"\>Sound On \[M\]\</button\>   
+\</div\>   
+\</div\>   
   
-<div class="hud-row" style="justify-content:center;">   
-<div id="craft-bar" class="panel">   
-<button class="btn" id="craft-sword" onclick="craft('sword')">[1] Blade (2W,1S)</button>   
-<button class="btn" id="craft-wall" onclick="craft('wall')">[2] Barricade (3W)</button>   
-<button class="btn" id="craft-med" onclick="craft('med')">[3] Medkit (2W,1Sc)</button>   
-<button class="btn" id="craft-fire" onclick="craft('fire')">[4] Campfire (4W,2S)</button>   
-<button class="btn" id="toggle-gun" onclick="toggleGun()">[Q/5] Gun (12/12)</button>   
-<button class="btn" id="toggle-bat" onclick="toggleBat()">[B/6] Bat</button>   
-<button class="btn" id="toggle-lantern" onclick="toggleLantern()">[L/7] Lantern (On)</button>   
-</div>   
-</div>   
-</div>   
+\<div class="hud-row" style="justify-content:center;"\>   
+\<div id="craft-bar" class="panel"\>   
+\<button class="btn" id="craft-sword" onclick="craft('sword')"\>\[1\] Blade (2W,1S)\</button\>   
+\<button class="btn" id="craft-wall" onclick="craft('wall')"\>\[2\] Barricade (3W)\</button\>   
+\<button class="btn" id="craft-med" onclick="craft('med')"\>\[3\] Medkit (2W,1Sc)\</button\>   
+\<button class="btn" id="craft-fire" onclick="craft('fire')"\>\[4\] Campfire (4W,2S)\</button\>   
+\<button class="btn" id="toggle-gun" onclick="toggleGun()"\>\[Q/5\] Gun (12/12)\</button\>   
+\<button class="btn" id="toggle-bat" onclick="toggleBat()"\>\[B/6\] Bat\</button\>   
+\<button class="btn" id="toggle-lantern" onclick="toggleLantern()"\>\[L/7\] Lantern (On)\</button\>   
+\</div\>   
+\</div\>   
+\</div\>   
   
-<div id="touch-controls">   
-<div class="dpad">   
-<div></div><button class="tbtn" data-key="KeyW" aria-label="Move Forward">&#9650;</button><div></div>   
-<button class="tbtn" data-key="KeyA" aria-label="Move Left">&#9664;</button><button class="tbtn" data-key="KeyS" aria-label="Move Backward">&#9660;</button><button class="tbtn" data-key="KeyD" aria-label="Move Right">&#9654;</button>   
-</div>   
-<div style="display:flex;gap:8px;align-items:flex-end;pointer-events:auto;">   
-<button class="tbtn" id="t-jump" style="width:56px;height:56px;font-size:12px;" aria-label="Jump">JUMP</button>   
-<button class="tbtn" id="t-hit" style="width:64px;height:64px;background:rgba(255,87,34,0.65);" aria-label="Strike">HIT</button>   
-</div>   
-</div>   
+\<div id="touch-controls"\>   
+\<div class="dpad"\>   
+\<div\>\</div\>\<button class="tbtn" data-key="KeyW" aria-label="Move Forward"\>&\#9650;\</button\>\<div\>\</div\>   
+\<button class="tbtn" data-key="KeyA" aria-label="Move Left"\>&\#9664;\</button\>\<button class="tbtn" data-key="KeyS" aria-label="Move Backward"\>&\#9660;\</button\>\<button class="tbtn" data-key="KeyD" aria-label="Move Right"\>&\#9654;\</button\>   
+\</div\>   
+\<div style="display:flex;gap:8px;align-items:flex-end;pointer-events:auto;"\>   
+\<button class="tbtn" id="t-jump" style="width:56px;height:56px;font-size:12px;" aria-label="Jump"\>JUMP\</button\>   
+\<button class="tbtn" id="t-hit" style="width:64px;height:64px;background:rgba(255,87,34,0.65);" aria-label="Strike"\>HIT\</button\>   
+\</div\>   
+\</div\>   
   
-<div id="overlay">   
-<h1>Dead Horizon</h1>   
-<p>3D Voxel Survival Demo Ã Â¢Ã Â Ã Â Gather wood, stone, and scrap from blocky trees, rocks, and crates. Craft blades, barricades, medkits, and campfires to survive escalating zombie waves.<br/><br/>   
-<b>Controls:</b> WASD move Ã Â¢Ã Â Ã Â¢ Shift sprint Ã Â¢Ã Â Ã Â¢ Space jump Ã Â¢Ã Â Ã Â¢ Mouse look \&amp; Click to strike/shoot/gather Ã Â¢Ã Â Ã Â¢ 1-4 craft Ã Â¢Ã Â Ã Â¢ Q/5 gun Ã Â¢Ã Â Ã Â¢ B/6 bat &middot; L/7 lantern Ã Â¢Ã Â Ã Â¢ R reload Ã Â¢Ã Â Ã Â¢ M mute</p>   
-<div id="error-banner"></div>   
-<button id="start-btn" disabled>LOADING 3D ENGINE...</button>   
-</div>   
+\<div id="overlay"\>   
+\<h1\>Dead Horizon\</h1\>   
+\<p\>3D Voxel Survival Demo Ã Â¢Ã Â Ã Â Gather wood, stone, and scrap from blocky trees, rocks, and crates. Craft blades, barricades, medkits, and campfires to survive escalating zombie waves.\<br/\>\<br/\>   
+\<b\>Controls:\</b\> WASD move Ã Â¢Ã Â Ã Â¢ Shift sprint Ã Â¢Ã Â Ã Â¢ Space jump Ã Â¢Ã Â Ã Â¢ Mouse look \\\&amp; Click to strike/shoot/gather Ã Â¢Ã Â Ã Â¢ 1-4 craft Ã Â¢Ã Â Ã Â¢ Q/5 gun Ã Â¢Ã Â Ã Â¢ B/6 bat \&middot; L/7 lantern Ã Â¢Ã Â Ã Â¢ R reload Ã Â¢Ã Â Ã Â¢ M mute\</p\>   
+\<div id="error-banner"\>\</div\>   
+\<button id="start-btn" disabled\>LOADING 3D ENGINE...\</button\>   
+\</div\>   
   
-<script>   
+\<script\>   
 (function() {   
-const CDN_URLS = [   
+const CDN\_URLS = \[   
 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',   
 'https://unpkg.com/three@0.160.0/build/three.min.js',   
 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'   
-];   
+\];   
   
 // --- Web Audio SFX Engine (with limiter to prevent clipping) ---   
 let audioCtx = null;   
@@ -112,9 +112,9 @@ let noiseBuffer = null;
 let audioMuted = false;   
   
 function ensureAudio() {   
-if (!audioCtx) {   
+if (\!audioCtx) {   
 const AC = window.AudioContext || window.webkitAudioContext;   
-if (!AC) return null;   
+if (\!AC) return null;   
 audioCtx = new AC();   
 masterGain = audioCtx.createGain();   
 masterGain.gain.value = audioMuted ? 0 : 0.55;   
@@ -129,19 +129,19 @@ masterCompressor.release.value = 0.15;
 masterGain.connect(masterCompressor);   
 masterCompressor.connect(audioCtx.destination);   
   
-const bufSize = Math.floor(audioCtx.sampleRate * 0.5);   
+const bufSize = Math.floor(audioCtx.sampleRate \* 0.5);   
 noiseBuffer = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);   
 const data = noiseBuffer.getChannelData(0);   
-for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;   
+for (let i = 0; i \< bufSize; i++) data\[i\] = Math.random() \* 2 - 1;   
 }   
 if (audioCtx.state === 'suspended') {   
-audioCtx.resume().catch(() => {});   
+audioCtx.resume().catch(() =\> {});   
 }   
 return audioCtx;   
 }   
   
 function autoDisconnect(source, nodes) {   
-source.onended = () => {   
+source.onended = () =\> {   
 try {   
 source.disconnect();   
 for (const n of nodes) {   
@@ -155,7 +155,7 @@ function setMuted(muted) {
 audioMuted = muted;   
 const btn = document.getElementById('mute-btn');   
 if (btn) {   
-btn.textContent = audioMuted ? 'Muted [M]' : 'Sound On [M]';   
+btn.textContent = audioMuted ? 'Muted \[M\]' : 'Sound On \[M\]';   
 btn.classList.toggle('muted', audioMuted);   
 }   
 if (masterGain && audioCtx) {   
@@ -166,15 +166,15 @@ masterGain.gain.setTargetAtTime(audioMuted ? 0 : 0.55, audioCtx.currentTime, 0.0
 function playFootstep(sprinting) {   
 if (audioMuted) return;   
 const ctx = ensureAudio();   
-if (!ctx || !noiseBuffer) return;   
+if (\!ctx || \!noiseBuffer) return;   
 const now = ctx.currentTime;   
-const pitchJitter = 0.88 + Math.random() * 0.24;   
+const pitchJitter = 0.88 + Math.random() \* 0.24;   
   
 const src = ctx.createBufferSource();   
 src.buffer = noiseBuffer;   
 const filter = ctx.createBiquadFilter();   
 filter.type = 'bandpass';   
-filter.frequency.setValueAtTime((sprinting ? 360 : 260) * pitchJitter, now);   
+filter.frequency.setValueAtTime((sprinting ? 360 : 260) \* pitchJitter, now);   
 filter.Q.value = 1.4;   
 const gain = ctx.createGain();   
 const vol = sprinting ? 0.16 : 0.10;   
@@ -182,18 +182,18 @@ gain.gain.setValueAtTime(0.001, now);
 gain.gain.linearRampToValueAtTime(vol, now + 0.01);   
 gain.gain.exponentialRampToValueAtTime(0.001, now + (sprinting ? 0.09 : 0.075));   
 src.connect(filter); filter.connect(gain); gain.connect(masterGain);   
-autoDisconnect(src, [filter, gain]);   
-src.start(now, Math.random() * 0.2, 0.11);   
+autoDisconnect(src, \[filter, gain\]);   
+src.start(now, Math.random() \* 0.2, 0.11);   
   
 const osc = ctx.createOscillator();   
 osc.type = 'triangle';   
-osc.frequency.setValueAtTime((sprinting ? 105 : 85) * pitchJitter, now);   
+osc.frequency.setValueAtTime((sprinting ? 105 : 85) \* pitchJitter, now);   
 osc.frequency.exponentialRampToValueAtTime(42, now + 0.065);   
 const oGain = ctx.createGain();   
 oGain.gain.setValueAtTime(sprinting ? 0.11 : 0.07, now);   
 oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);   
 osc.connect(oGain); oGain.connect(masterGain);   
-autoDisconnect(osc, [oGain]);   
+autoDisconnect(osc, \[oGain\]);   
 osc.start(now);   
 osc.stop(now + 0.08);   
 }   
@@ -201,7 +201,7 @@ osc.stop(now + 0.08);
 function playSwing(hasSword) {   
 if (audioMuted) return;   
 const ctx = ensureAudio();   
-if (!ctx || !noiseBuffer) return;   
+if (\!ctx || \!noiseBuffer) return;   
 const now = ctx.currentTime;   
 const src = ctx.createBufferSource();   
 src.buffer = noiseBuffer;   
@@ -215,14 +215,14 @@ gain.gain.setValueAtTime(0.001, now);
 gain.gain.linearRampToValueAtTime(hasSword ? 0.22 : 0.14, now + 0.025);   
 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);   
 src.connect(filter); filter.connect(gain); gain.connect(masterGain);   
-autoDisconnect(src, [filter, gain]);   
+autoDisconnect(src, \[filter, gain\]);   
 src.start(now, 0, 0.16);   
 }   
   
 function playHitZombie(killed) {   
 if (audioMuted) return;   
 const ctx = ensureAudio();   
-if (!ctx || !noiseBuffer) return;   
+if (\!ctx || \!noiseBuffer) return;   
 const now = ctx.currentTime;   
   
 const osc = ctx.createOscillator();   
@@ -233,7 +233,7 @@ const oGain = ctx.createGain();
 oGain.gain.setValueAtTime(killed ? 0.28 : 0.22, now);   
 oGain.gain.exponentialRampToValueAtTime(0.001, now + (killed ? 0.22 : 0.12));   
 osc.connect(oGain); oGain.connect(masterGain);   
-autoDisconnect(osc, [oGain]);   
+autoDisconnect(osc, \[oGain\]);   
 osc.start(now);   
 osc.stop(now + (killed ? 0.24 : 0.13));   
   
@@ -247,39 +247,39 @@ const nGain = ctx.createGain();
 nGain.gain.setValueAtTime(killed ? 0.26 : 0.18, now);   
 nGain.gain.exponentialRampToValueAtTime(0.001, now + (killed ? 0.22 : 0.11));   
 src.connect(filter); filter.connect(nGain); nGain.connect(masterGain);   
-autoDisconnect(src, [filter, nGain]);   
-src.start(now, Math.random() * 0.15, killed ? 0.24 : 0.12);   
+autoDisconnect(src, \[filter, nGain\]);   
+src.start(now, Math.random() \* 0.15, killed ? 0.24 : 0.12);   
 }   
   
 function playHitResource(type) {   
 if (audioMuted) return;   
 const ctx = ensureAudio();   
-if (!ctx || !noiseBuffer) return;   
+if (\!ctx || \!noiseBuffer) return;   
 const now = ctx.currentTime;   
 const osc = ctx.createOscillator();   
 const gain = ctx.createGain();   
   
 if (type === 'wood') {   
 osc.type = 'triangle';   
-osc.frequency.setValueAtTime(210 + Math.random() * 35, now);   
+osc.frequency.setValueAtTime(210 + Math.random() \* 35, now);   
 osc.frequency.exponentialRampToValueAtTime(95, now + 0.08);   
 gain.gain.setValueAtTime(0.22, now);   
 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);   
 } else if (type === 'stone') {   
 osc.type = 'square';   
-osc.frequency.setValueAtTime(520 + Math.random() * 140, now);   
+osc.frequency.setValueAtTime(520 + Math.random() \* 140, now);   
 osc.frequency.exponentialRampToValueAtTime(240, now + 0.055);   
 gain.gain.setValueAtTime(0.11, now);   
 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);   
 } else {   
 osc.type = 'sawtooth';   
-osc.frequency.setValueAtTime(640 + Math.random() * 120, now);   
+osc.frequency.setValueAtTime(640 + Math.random() \* 120, now);   
 osc.frequency.exponentialRampToValueAtTime(320, now + 0.08);   
 gain.gain.setValueAtTime(0.12, now);   
 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);   
 }   
 osc.connect(gain); gain.connect(masterGain);   
-autoDisconnect(osc, [gain]);   
+autoDisconnect(osc, \[gain\]);   
 osc.start(now);   
 osc.stop(now + 0.10);   
 }   
@@ -287,7 +287,7 @@ osc.stop(now + 0.10);
 function playGunshot() {   
 if (audioMuted) return;   
 const ctx = ensureAudio();   
-if (!ctx || !noiseBuffer) return;   
+if (\!ctx || \!noiseBuffer) return;   
 const now = ctx.currentTime;   
   
 const crack = ctx.createBufferSource();   
@@ -299,8 +299,8 @@ const crackGain = ctx.createGain();
 crackGain.gain.setValueAtTime(0.32, now);   
 crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);   
 crack.connect(crackFilter); crackFilter.connect(crackGain); crackGain.connect(masterGain);   
-autoDisconnect(crack, [crackFilter, crackGain]);   
-crack.start(now, Math.random() * 0.1, 0.05);   
+autoDisconnect(crack, \[crackFilter, crackGain\]);   
+crack.start(now, Math.random() \* 0.1, 0.05);   
   
 const blast = ctx.createBufferSource();   
 blast.buffer = noiseBuffer;   
@@ -313,8 +313,8 @@ const blastGain = ctx.createGain();
 blastGain.gain.setValueAtTime(0.38, now);   
 blastGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);   
 blast.connect(blastFilter); blastFilter.connect(blastGain); blastGain.connect(masterGain);   
-autoDisconnect(blast, [blastFilter, blastGain]);   
-blast.start(now, Math.random() * 0.1, 0.28);   
+autoDisconnect(blast, \[blastFilter, blastGain\]);   
+blast.start(now, Math.random() \* 0.1, 0.28);   
   
 const thump = ctx.createOscillator();   
 thump.type = 'triangle';   
@@ -324,7 +324,7 @@ const thumpGain = ctx.createGain();
 thumpGain.gain.setValueAtTime(0.35, now);   
 thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);   
 thump.connect(thumpGain); thumpGain.connect(masterGain);   
-autoDisconnect(thump, [thumpGain]);   
+autoDisconnect(thump, \[thumpGain\]);   
 thump.start(now);   
 thump.stop(now + 0.17);   
   
@@ -336,7 +336,7 @@ const snapGain = ctx.createGain();
 snapGain.gain.setValueAtTime(0.08, now + 0.015);   
 snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);   
 snap.connect(snapGain); snapGain.connect(masterGain);   
-autoDisconnect(snap, [snapGain]);   
+autoDisconnect(snap, \[snapGain\]);   
 snap.start(now + 0.015);   
 snap.stop(now + 0.06);   
 }   
@@ -344,7 +344,7 @@ snap.stop(now + 0.06);
 function playGunImpactZombie(killed) {   
 if (audioMuted) return;   
 const ctx = ensureAudio();   
-if (!ctx || !noiseBuffer) return;   
+if (\!ctx || \!noiseBuffer) return;   
 const now = ctx.currentTime;   
   
 const osc = ctx.createOscillator();   
@@ -355,7 +355,7 @@ const oGain = ctx.createGain();
 oGain.gain.setValueAtTime(killed ? 0.30 : 0.22, now);   
 oGain.gain.exponentialRampToValueAtTime(0.001, now + (killed ? 0.26 : 0.14));   
 osc.connect(oGain); oGain.connect(masterGain);   
-autoDisconnect(osc, [oGain]);   
+autoDisconnect(osc, \[oGain\]);   
 osc.start(now);   
 osc.stop(now + (killed ? 0.28 : 0.15));   
   
@@ -370,14 +370,14 @@ const nGain = ctx.createGain();
 nGain.gain.setValueAtTime(killed ? 0.28 : 0.20, now);   
 nGain.gain.exponentialRampToValueAtTime(0.001, now + (killed ? 0.24 : 0.12));   
 src.connect(filter); filter.connect(nGain); nGain.connect(masterGain);   
-autoDisconnect(src, [filter, nGain]);   
-src.start(now, Math.random() * 0.15, killed ? 0.25 : 0.13);   
+autoDisconnect(src, \[filter, nGain\]);   
+src.start(now, Math.random() \* 0.15, killed ? 0.25 : 0.13);   
 }   
   
 function playEmptyClick() {   
 if (audioMuted) return;   
 const ctx = ensureAudio();   
-if (!ctx) return;   
+if (\!ctx) return;   
 const now = ctx.currentTime;   
 const osc = ctx.createOscillator();   
 osc.type = 'square';   
@@ -387,7 +387,7 @@ const gain = ctx.createGain();
 gain.gain.setValueAtTime(0.08, now);   
 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);   
 osc.connect(gain); gain.connect(masterGain);   
-autoDisconnect(osc, [gain]);   
+autoDisconnect(osc, \[gain\]);   
 osc.start(now);   
 osc.stop(now + 0.04);   
 }   
@@ -395,9 +395,9 @@ osc.stop(now + 0.04);
 function playReload() {   
 if (audioMuted) return;   
 const ctx = ensureAudio();   
-if (!ctx) return;   
+if (\!ctx) return;   
 const now = ctx.currentTime;   
-[0, 0.22].forEach((offset, idx) => {   
+\[0, 0.22\].forEach((offset, idx) =\> {   
 const osc = ctx.createOscillator();   
 osc.type = 'triangle';   
 osc.frequency.setValueAtTime(idx === 0 ? 520 : 760, now + offset);   
@@ -406,7 +406,7 @@ const gain = ctx.createGain();
 gain.gain.setValueAtTime(0.11, now + offset);   
 gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.06);   
 osc.connect(gain); gain.connect(masterGain);   
-autoDisconnect(osc, [gain]);   
+autoDisconnect(osc, \[gain\]);   
 osc.start(now + offset);   
 osc.stop(now + offset + 0.07);   
 });   
@@ -419,53 +419,53 @@ function playZombieMoan(dist) {
 if (audioMuted) return;   
 try {   
 const ctx = ensureAudio();   
-if (!ctx || !masterGain) return;   
-const nowMs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();   
-if (nowMs - lastZombieMoanAt < 1400) return;   
+if (\!ctx || \!masterGain) return;   
+const nowMs = (typeof performance \!== 'undefined' && performance.now) ? performance.now() : Date.now();   
+if (nowMs - lastZombieMoanAt \< 1400) return;   
 lastZombieMoanAt = nowMs;   
   
 const now = ctx.currentTime;   
 const atten = Math.max(0.12, Math.min(1, 1 - (dist || 0) / 30));   
-const dur = 0.75 + Math.random() * 0.55;   
-const baseFreq = 68 + Math.random() * 28;   
+const dur = 0.75 + Math.random() \* 0.55;   
+const baseFreq = 68 + Math.random() \* 28;   
   
 const outGain = ctx.createGain();   
 outGain.gain.setValueAtTime(0.001, now);   
-outGain.gain.linearRampToValueAtTime(0.20 * atten, now + 0.14);   
-outGain.gain.setValueAtTime(0.17 * atten, now + dur * 0.55);   
+outGain.gain.linearRampToValueAtTime(0.20 \* atten, now + 0.14);   
+outGain.gain.setValueAtTime(0.17 \* atten, now + dur \* 0.55);   
 outGain.gain.exponentialRampToValueAtTime(0.001, now + dur);   
 outGain.connect(masterGain);   
   
 const filter = ctx.createBiquadFilter();   
 filter.type = 'bandpass';   
 filter.Q.value = 3.2;   
-filter.frequency.setValueAtTime(220 + Math.random() * 80, now);   
+filter.frequency.setValueAtTime(220 + Math.random() \* 80, now);   
 filter.frequency.exponentialRampToValueAtTime(140, now + dur);   
 filter.connect(outGain);   
   
 const osc1 = ctx.createOscillator();   
 osc1.type = 'sawtooth';   
 osc1.frequency.setValueAtTime(baseFreq, now);   
-osc1.frequency.linearRampToValueAtTime(baseFreq * 1.12, now + dur * 0.25);   
-osc1.frequency.exponentialRampToValueAtTime(baseFreq * 0.68, now + dur);   
+osc1.frequency.linearRampToValueAtTime(baseFreq \* 1.12, now + dur \* 0.25);   
+osc1.frequency.exponentialRampToValueAtTime(baseFreq \* 0.68, now + dur);   
 osc1.connect(filter);   
   
 const osc2 = ctx.createOscillator();   
 osc2.type = 'triangle';   
-osc2.frequency.setValueAtTime(baseFreq * 1.49, now);   
-osc2.frequency.exponentialRampToValueAtTime(baseFreq * 0.92, now + dur);   
+osc2.frequency.setValueAtTime(baseFreq \* 1.49, now);   
+osc2.frequency.exponentialRampToValueAtTime(baseFreq \* 0.92, now + dur);   
 const o2Gain = ctx.createGain();   
 o2Gain.gain.value = 0.35;   
 osc2.connect(o2Gain); o2Gain.connect(filter);   
   
 const lfo = ctx.createOscillator();   
 lfo.type = 'sine';   
-lfo.frequency.value = 5.5 + Math.random() * 3.0;   
+lfo.frequency.value = 5.5 + Math.random() \* 3.0;   
 const lfoGain = ctx.createGain();   
 lfoGain.gain.value = 4.5;   
 lfo.connect(lfoGain); lfoGain.connect(osc1.frequency);   
   
-autoDisconnect(osc1, [osc2, o2Gain, lfo, lfoGain, filter, outGain]);   
+autoDisconnect(osc1, \[osc2, o2Gain, lfo, lfoGain, filter, outGain\]);   
 osc1.start(now); osc2.start(now); lfo.start(now);   
 osc1.stop(now + dur + 0.04); osc2.stop(now + dur + 0.04); lfo.stop(now + dur + 0.04);   
   
@@ -479,11 +479,11 @@ bFilter.frequency.setValueAtTime(420, now);
 bFilter.frequency.exponentialRampToValueAtTime(210, now + dur);   
 const bGain = ctx.createGain();   
 bGain.gain.setValueAtTime(0.001, now);   
-bGain.gain.linearRampToValueAtTime(0.08 * atten, now + 0.12);   
+bGain.gain.linearRampToValueAtTime(0.08 \* atten, now + 0.12);   
 bGain.gain.exponentialRampToValueAtTime(0.001, now + dur);   
 breath.connect(bFilter); bFilter.connect(bGain); bGain.connect(masterGain);   
-autoDisconnect(breath, [bFilter, bGain]);   
-breath.start(now, Math.random() * 0.1, Math.min(dur, 0.45));   
+autoDisconnect(breath, \[bFilter, bGain\]);   
+breath.start(now, Math.random() \* 0.1, Math.min(dur, 0.45));   
 }   
 } catch (e) {}   
 }   
@@ -492,9 +492,9 @@ function playZombieAlert(dist) {
 if (audioMuted) return;   
 try {   
 const ctx = ensureAudio();   
-if (!ctx || !masterGain) return;   
-const nowMs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();   
-if (nowMs - lastZombieAlertAt < 650) return;   
+if (\!ctx || \!masterGain) return;   
+const nowMs = (typeof performance \!== 'undefined' && performance.now) ? performance.now() : Date.now();   
+if (nowMs - lastZombieAlertAt \< 650) return;   
 lastZombieAlertAt = nowMs;   
   
 const now = ctx.currentTime;   
@@ -503,8 +503,8 @@ const dur = 0.42;
   
 const osc = ctx.createOscillator();   
 osc.type = 'sawtooth';   
-osc.frequency.setValueAtTime(115 + Math.random() * 25, now);   
-osc.frequency.exponentialRampToValueAtTime(235 + Math.random() * 40, now + 0.11);   
+osc.frequency.setValueAtTime(115 + Math.random() \* 25, now);   
+osc.frequency.exponentialRampToValueAtTime(235 + Math.random() \* 40, now + 0.11);   
 osc.frequency.exponentialRampToValueAtTime(78, now + dur);   
   
 const filter = ctx.createBiquadFilter();   
@@ -516,11 +516,11 @@ filter.frequency.exponentialRampToValueAtTime(280, now + dur);
   
 const gain = ctx.createGain();   
 gain.gain.setValueAtTime(0.001, now);   
-gain.gain.linearRampToValueAtTime(0.24 * atten, now + 0.045);   
+gain.gain.linearRampToValueAtTime(0.24 \* atten, now + 0.045);   
 gain.gain.exponentialRampToValueAtTime(0.001, now + dur);   
   
 osc.connect(filter); filter.connect(gain); gain.connect(masterGain);   
-autoDisconnect(osc, [filter, gain]);   
+autoDisconnect(osc, \[filter, gain\]);   
 osc.start(now);   
 osc.stop(now + dur + 0.04);   
   
@@ -532,11 +532,11 @@ hFilter.type = 'highpass';
 hFilter.frequency.setValueAtTime(1050, now);   
 const hGain = ctx.createGain();   
 hGain.gain.setValueAtTime(0.001, now);   
-hGain.gain.linearRampToValueAtTime(0.15 * atten, now + 0.03);   
+hGain.gain.linearRampToValueAtTime(0.15 \* atten, now + 0.03);   
 hGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);   
 hiss.connect(hFilter); hFilter.connect(hGain); hGain.connect(masterGain);   
-autoDisconnect(hiss, [hFilter, hGain]);   
-hiss.start(now, Math.random() * 0.1, 0.30);   
+autoDisconnect(hiss, \[hFilter, hGain\]);   
+hiss.start(now, Math.random() \* 0.1, 0.30);   
 }   
 } catch (e) {}   
 }   
@@ -549,20 +549,20 @@ if (btn) { btn.disabled = true; btn.textContent = 'UNAVAILABLE'; }
 }   
   
 function loadScript(src) {   
-return new Promise((resolve, reject) => {   
+return new Promise((resolve, reject) =\> {   
 const s = document.createElement('script');   
 s.src = src;   
 s.async = true;   
 s.crossOrigin = 'anonymous';   
-s.onload = () => resolve();   
-s.onerror = () => reject(new Error('Failed to load ' + src));   
+s.onload = () =\> resolve();   
+s.onerror = () =\> reject(new Error('Failed to load ' + src));   
 document.head.appendChild(s);   
 });   
 }   
   
 async function ensureThreeLoaded() {   
 if (window.THREE) return true;   
-for (const url of CDN_URLS) {   
+for (const url of CDN\_URLS) {   
 try {   
 await loadScript(url);   
 if (window.THREE) return true;   
@@ -575,19 +575,19 @@ function safeRequestPointerLock(el) {
 try {   
 if (el && typeof el.requestPointerLock === 'function') {   
 const res = el.requestPointerLock();   
-if (res && typeof res.catch === 'function') res.catch(() => {});   
+if (res && typeof res.catch === 'function') res.catch(() =\> {});   
 }   
 } catch (e) {}   
 }   
   
 function disposeObject3D(root, sharedGeometries) {   
-if (!root) return;   
-root.traverse(obj => {   
-if (obj.geometry && (!sharedGeometries || !sharedGeometries.has(obj.geometry))) {   
+if (\!root) return;   
+root.traverse(obj =\> {   
+if (obj.geometry && (\!sharedGeometries || \!sharedGeometries.has(obj.geometry))) {   
 obj.geometry.dispose();   
 }   
 if (obj.material) {   
-const mats = Array.isArray(obj.material) ? obj.material : [obj.material];   
+const mats = Array.isArray(obj.material) ? obj.material : \[obj.material\];   
 for (const m of mats) {   
 if (m) {   
 if (m.map && typeof m.map.dispose === 'function') m.map.dispose();   
@@ -618,7 +618,7 @@ renderer.shadowMap.enabled = true;
 wrap.innerHTML = '';   
 wrap.appendChild(renderer.domElement);   
   
-renderer.domElement.addEventListener('webglcontextlost', (e) => {   
+renderer.domElement.addEventListener('webglcontextlost', (e) =\> {   
 e.preventDefault();   
 showMsg('WebGL context lost Ã Â¢Ã Â Ã Â reload if the screen freezes.');   
 });   
@@ -657,21 +657,21 @@ tmpDir: new THREE.Color()
 };   
 let dayCycleTime = 0;   
 let isNight = true;   
-const DAY_CYCLE_DURATION = 420; // 7 minutes total for a full night -> day -> night cycle   
+const DAY\_CYCLE\_DURATION = 420; // 7 minutes total for a full night -\> day -\> night cycle   
 function updateDayNight(dt) {   
-dayCycleTime = (dayCycleTime + dt) % DAY_CYCLE_DURATION;   
-const phase = dayCycleTime / DAY_CYCLE_DURATION;   
-const daylight = (1 - Math.cos(phase * Math.PI * 2)) * 0.5;   
-const duskWeight = Math.max(0, 1 - Math.abs(daylight - 0.5) * 4);   
-isNight = daylight < 0.45;   
-if (daylight < 0.5) {   
-const t = daylight * 2;   
+dayCycleTime = (dayCycleTime + dt) % DAY\_CYCLE\_DURATION;   
+const phase = dayCycleTime / DAY\_CYCLE\_DURATION;   
+const daylight = (1 - Math.cos(phase \* Math.PI \* 2)) \* 0.5;   
+const duskWeight = Math.max(0, 1 - Math.abs(daylight - 0.5) \* 4);   
+isNight = daylight \< 0.45;   
+if (daylight \< 0.5) {   
+const t = daylight \* 2;   
 dayNightColors.tmpSky.lerpColors(dayNightColors.nightSky, dayNightColors.duskSky, t);   
 dayNightColors.tmpFog.lerpColors(dayNightColors.nightFog, dayNightColors.duskFog, t);   
 dayNightColors.tmpAmb.lerpColors(dayNightColors.nightAmb, dayNightColors.duskAmb, t);   
 dayNightColors.tmpDir.lerpColors(dayNightColors.nightDir, dayNightColors.duskDir, t);   
 } else {   
-const t = (daylight - 0.5) * 2;   
+const t = (daylight - 0.5) \* 2;   
 dayNightColors.tmpSky.lerpColors(dayNightColors.duskSky, dayNightColors.daySky, t);   
 dayNightColors.tmpFog.lerpColors(dayNightColors.duskFog, dayNightColors.dayFog, t);   
 dayNightColors.tmpAmb.lerpColors(dayNightColors.duskAmb, dayNightColors.dayAmb, t);   
@@ -680,12 +680,12 @@ dayNightColors.tmpDir.lerpColors(dayNightColors.duskDir, dayNightColors.dayDir, 
 scene.background.copy(dayNightColors.tmpSky);   
 scene.fog.color.copy(dayNightColors.tmpFog);   
 ambientLight.color.copy(dayNightColors.tmpAmb);   
-ambientLight.intensity = 0.45 + daylight * 0.55 + duskWeight * 0.08;   
+ambientLight.intensity = 0.45 + daylight \* 0.55 + duskWeight \* 0.08;   
 moon.color.copy(dayNightColors.tmpDir);   
-moon.intensity = 0.55 + daylight * 0.75;   
-if (typeof starMat !== 'undefined') {   
+moon.intensity = 0.55 + daylight \* 0.75;   
+if (typeof starMat \!== 'undefined') {   
 const starFade = Math.max(0, Math.min(1, 1 - daylight / 0.55));   
-starMat.opacity = 0.92 * starFade;   
+starMat.opacity = 0.92 \* starFade;   
 }   
 }   
   
@@ -705,19 +705,19 @@ scene.add(moonGroup);
   
 // Starfield in the sky   
 const starCount = 900;   
-const starPositions = new Float32Array(starCount * 3);   
-const starColors = new Float32Array(starCount * 3);   
-for (let i = 0; i < starCount; i++) {   
-const theta = Math.random() * Math.PI * 2;   
-const phi = Math.acos(0.08 + Math.random() * 0.92);   
-const radius = 82 + Math.random() * 24;   
-starPositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);   
-starPositions[i * 3 + 1] = radius * Math.cos(phi);   
-starPositions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);   
-const tint = 0.78 + Math.random() * 0.22;   
-starColors[i * 3] = tint * (0.9 + Math.random() * 0.1);   
-starColors[i * 3 + 1] = tint * (0.92 + Math.random() * 0.08);   
-starColors[i * 3 + 2] = tint;   
+const starPositions = new Float32Array(starCount \* 3);   
+const starColors = new Float32Array(starCount \* 3);   
+for (let i = 0; i \< starCount; i++) {   
+const theta = Math.random() \* Math.PI \* 2;   
+const phi = Math.acos(0.08 + Math.random() \* 0.92);   
+const radius = 82 + Math.random() \* 24;   
+starPositions\[i \* 3\] = radius \* Math.sin(phi) \* Math.cos(theta);   
+starPositions\[i \* 3 + 1\] = radius \* Math.cos(phi);   
+starPositions\[i \* 3 + 2\] = radius \* Math.sin(phi) \* Math.sin(theta);   
+const tint = 0.78 + Math.random() \* 0.22;   
+starColors\[i \* 3\] = tint \* (0.9 + Math.random() \* 0.1);   
+starColors\[i \* 3 + 1\] = tint \* (0.92 + Math.random() \* 0.08);   
+starColors\[i \* 3 + 2\] = tint;   
 }   
 const starGeo = new THREE.BufferGeometry();   
 starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));   
@@ -733,13 +733,13 @@ const ctx = c.getContext('2d');
 ctx.fillStyle = baseColor;   
 ctx.fillRect(0, 0, size, size);   
 const px = 4;   
-for (let y = 0; y < size; y += px) {   
-for (let x = 0; x < size; x += px) {   
+for (let y = 0; y \< size; y += px) {   
+for (let x = 0; x \< size; x += px) {   
 const n = Math.random();   
-if (n < 0.78) {   
-ctx.fillStyle = palette[Math.floor(Math.random() * palette.length)];   
+if (n \< 0.78) {   
+ctx.fillStyle = palette\[Math.floor(Math.random() \* palette.length)\];   
 ctx.fillRect(x, y, px, px);   
-} else if (speckColor && n > 0.93) {   
+} else if (speckColor && n \> 0.93) {   
 ctx.fillStyle = speckColor;   
 ctx.fillRect(x, y, px, px);   
 }   
@@ -755,12 +755,12 @@ return tex;
 }   
   
 const quadGeo = new THREE.BoxGeometry(50, 1, 50);   
-const biomeDefs = [   
-{ x: -25, z: -25, tex: createVoxelTexture('#4f6d43', ['#48653d', '#557547', '#5c7e4c', '#455f3b', '#638552', '#3f5635'], '#5d4e3c') },   
-{ x: 25, z: -25, tex: createVoxelTexture('#78828a', ['#6d767e', '#828c94', '#636c74', '#8e979e', '#586169'], '#495057') },   
-{ x: -25, z: 25, tex: createVoxelTexture('#d7b878', ['#cfa963', '#dec288', '#c8a158', '#e3ca94', '#bf9852'], '#b08642') },   
-{ x: 25, z: 25, tex: createVoxelTexture('#dfe9f0', ['#d4e0e8', '#e8f0f5', '#cbd8e2', '#eef4f8', '#c2d1dc'], '#b0c4d4') }   
-];   
+const biomeDefs = \[   
+{ x: -25, z: -25, tex: createVoxelTexture('\#4f6d43', \['\#48653d', '\#557547', '\#5c7e4c', '\#455f3b', '\#638552', '\#3f5635'\], '\#5d4e3c') },   
+{ x: 25, z: -25, tex: createVoxelTexture('\#78828a', \['\#6d767e', '\#828c94', '\#636c74', '\#8e979e', '\#586169'\], '\#495057') },   
+{ x: -25, z: 25, tex: createVoxelTexture('\#d7b878', \['\#cfa963', '\#dec288', '\#c8a158', '\#e3ca94', '\#bf9852'\], '\#b08642') },   
+{ x: 25, z: 25, tex: createVoxelTexture('\#dfe9f0', \['\#d4e0e8', '\#e8f0f5', '\#cbd8e2', '\#eef4f8', '\#c2d1dc'\], '\#b0c4d4') }   
+\];   
 for (const b of biomeDefs) {   
 const mat = new THREE.MeshLambertMaterial({ map: b.tex });   
 const mesh = new THREE.Mesh(quadGeo, mat);   
@@ -770,39 +770,39 @@ scene.add(mesh);
 }   
   
 // Forest biome: 3D voxel grass patches & tufts (NW)   
-const grassColors = [0x3d6e2d, 0x4c7f38, 0x5c9142, 0x6ca04d, 0x466d34];   
+const grassColors = \[0x3d6e2d, 0x4c7f38, 0x5c9142, 0x6ca04d, 0x466d34\];   
 const grassBladeGeo = new THREE.BoxGeometry(0.12, 0.34, 0.12);   
 const grassPatchGeo = new THREE.BoxGeometry(1.4, 0.08, 1.4);   
-for (let i = 0; i < 45; i++) {   
-const gx = -2 - Math.random() * 44;   
-const gz = -2 - Math.random() * 44;   
-const pColor = grassColors[Math.floor(Math.random() * grassColors.length)];   
+for (let i = 0; i \< 45; i++) {   
+const gx = -2 - Math.random() \* 44;   
+const gz = -2 - Math.random() \* 44;   
+const pColor = grassColors\[Math.floor(Math.random() \* grassColors.length)\];   
 const patch = new THREE.Mesh(grassPatchGeo, new THREE.MeshLambertMaterial({ color: pColor }));   
-patch.scale.set(0.7 + Math.random() * 0.9, 1, 0.7 + Math.random() * 0.9);   
+patch.scale.set(0.7 + Math.random() \* 0.9, 1, 0.7 + Math.random() \* 0.9);   
 patch.position.set(gx, 0.04, gz);   
-patch.rotation.y = Math.floor(Math.random() * 4) * (Math.PI / 2);   
+patch.rotation.y = Math.floor(Math.random() \* 4) \* (Math.PI / 2);   
 patch.receiveShadow = true;   
 scene.add(patch);   
 }   
-for (let i = 0; i < 110; i++) {   
-const tx = -1.5 - Math.random() * 45;   
-const tz = -1.5 - Math.random() * 45;   
+for (let i = 0; i \< 110; i++) {   
+const tx = -1.5 - Math.random() \* 45;   
+const tz = -1.5 - Math.random() \* 45;   
 const tuft = new THREE.Group();   
-const blades = 2 + Math.floor(Math.random() * 3);   
-for (let b = 0; b < blades; b++) {   
-const mat = new THREE.MeshLambertMaterial({ color: grassColors[Math.floor(Math.random() * grassColors.length)] });   
+const blades = 2 + Math.floor(Math.random() \* 3);   
+for (let b = 0; b \< blades; b++) {   
+const mat = new THREE.MeshLambertMaterial({ color: grassColors\[Math.floor(Math.random() \* grassColors.length)\] });   
 const blade = new THREE.Mesh(grassBladeGeo, mat);   
-const h = 0.65 + Math.random() * 0.9;   
-blade.scale.set(0.8 + Math.random() * 0.5, h, 0.8 + Math.random() * 0.5);   
-blade.position.set((Math.random() - 0.5) * 0.35, 0.17 * h, (Math.random() - 0.5) * 0.35);   
+const h = 0.65 + Math.random() \* 0.9;   
+blade.scale.set(0.8 + Math.random() \* 0.5, h, 0.8 + Math.random() \* 0.5);   
+blade.position.set((Math.random() - 0.5) \* 0.35, 0.17 \* h, (Math.random() - 0.5) \* 0.35);   
 tuft.add(blade);   
 }   
 tuft.position.set(tx, 0, tz);   
 scene.add(tuft);   
 }   
-for (let i = 0; i < 10; i++) {   
-const tx = -5 - Math.random() * 38;   
-const tz = -5 - Math.random() * 38;   
+for (let i = 0; i \< 10; i++) {   
+const tx = -5 - Math.random() \* 38;   
+const tz = -5 - Math.random() \* 38;   
 const tg = new THREE.Group();   
 const tr = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3.2, 0.9), new THREE.MeshLambertMaterial({ color: 0x5d4037 }));   
 tr.position.y = 1.6; tr.castShadow = true; tr.receiveShadow = true; tg.add(tr);   
@@ -812,58 +812,58 @@ tg.position.set(tx, 0, tz);
 scene.add(tg);   
 }   
   
-const rockColors = [0x607d8b, 0x78909c, 0x546e7a, 0x90a4ae];   
-for (let i = 0; i < 18; i++) {   
-const rx = 5 + Math.random() * 40;   
-const rz = -5 - Math.random() * 40;   
-const w = 2.0 + Math.random() * 4.5;   
-const h = 1.2 + Math.random() * (i < 6 ? 7.5 : 3.2);   
-const d = 2.0 + Math.random() * 4.5;   
-const rMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: rockColors[i % rockColors.length] }));   
+const rockColors = \[0x607d8b, 0x78909c, 0x546e7a, 0x90a4ae\];   
+for (let i = 0; i \< 18; i++) {   
+const rx = 5 + Math.random() \* 40;   
+const rz = -5 - Math.random() \* 40;   
+const w = 2.0 + Math.random() \* 4.5;   
+const h = 1.2 + Math.random() \* (i \< 6 ? 7.5 : 3.2);   
+const d = 2.0 + Math.random() \* 4.5;   
+const rMesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: rockColors\[i % rockColors.length\] }));   
 rMesh.position.set(rx, h / 2, rz);   
 rMesh.castShadow = true; rMesh.receiveShadow = true;   
 scene.add(rMesh);   
 }   
   
 const cactusMat = new THREE.MeshLambertMaterial({ color: 0x4caf50 });   
-for (let i = 0; i < 14; i++) {   
-const cx = -5 - Math.random() * 40;   
-const cz = 5 + Math.random() * 40;   
-if (Math.hypot(cx - 0, cz - 6) < 4.0) continue;   
+for (let i = 0; i \< 14; i++) {   
+const cx = -5 - Math.random() \* 40;   
+const cz = 5 + Math.random() \* 40;   
+if (Math.hypot(cx - 0, cz - 6) \< 4.0) continue;   
 const cg = new THREE.Group();   
-const h = 1.8 + Math.random() * 1.6;   
+const h = 1.8 + Math.random() \* 1.6;   
 const stem = new THREE.Mesh(new THREE.BoxGeometry(0.55, h, 0.55), cactusMat);   
 stem.position.y = h / 2; stem.castShadow = true; cg.add(stem);   
 if (i % 2 === 0) {   
 const arm = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.4, 0.4), cactusMat);   
-arm.position.set(0.45, h * 0.58, 0); arm.castShadow = true; cg.add(arm);   
+arm.position.set(0.45, h \* 0.58, 0); arm.castShadow = true; cg.add(arm);   
 const tip = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.7, 0.4), cactusMat);   
-tip.position.set(0.7, h * 0.58 + 0.45, 0); tip.castShadow = true; cg.add(tip);   
+tip.position.set(0.7, h \* 0.58 + 0.45, 0); tip.castShadow = true; cg.add(tip);   
 }   
 cg.position.set(cx, 0, cz);   
 scene.add(cg);   
 }   
-const sandColors = [0xcfa963, 0xc29951, 0xb88f47];   
-for (let i = 0; i < 12; i++) {   
-const sx = -4 - Math.random() * 40;   
-const sz = 4 + Math.random() * 40;   
-if (Math.hypot(sx - 0, sz - 6) < 4.5) continue;   
+const sandColors = \[0xcfa963, 0xc29951, 0xb88f47\];   
+for (let i = 0; i \< 12; i++) {   
+const sx = -4 - Math.random() \* 40;   
+const sz = 4 + Math.random() \* 40;   
+if (Math.hypot(sx - 0, sz - 6) \< 4.5) continue;   
 const dune = new THREE.Mesh(   
-new THREE.BoxGeometry(2.5 + Math.random() * 3.5, 0.45 + Math.random() * 0.9, 2.5 + Math.random() * 3.5),   
-new THREE.MeshLambertMaterial({ color: sandColors[i % sandColors.length] })   
+new THREE.BoxGeometry(2.5 + Math.random() \* 3.5, 0.45 + Math.random() \* 0.9, 2.5 + Math.random() \* 3.5),   
+new THREE.MeshLambertMaterial({ color: sandColors\[i % sandColors.length\] })   
 );   
 dune.position.set(sx, 0.25, sz);   
 dune.receiveShadow = true;   
 scene.add(dune);   
 }   
   
-for (let i = 0; i < 16; i++) {   
-const nx = 4 + Math.random() * 40;   
-const nz = 4 + Math.random() * 40;   
-if (Math.hypot(nx - 0, nz - 6) < 4.5) continue;   
+for (let i = 0; i \< 16; i++) {   
+const nx = 4 + Math.random() \* 40;   
+const nz = 4 + Math.random() \* 40;   
+if (Math.hypot(nx - 0, nz - 6) \< 4.5) continue;   
 const isIce = i % 3 === 0;   
 const drift = new THREE.Mesh(   
-new THREE.BoxGeometry(1.8 + Math.random() * 2.8, isIce ? 1.1 + Math.random() * 1.4 : 0.35 + Math.random() * 0.55, 1.8 + Math.random() * 2.8),   
+new THREE.BoxGeometry(1.8 + Math.random() \* 2.8, isIce ? 1.1 + Math.random() \* 1.4 : 0.35 + Math.random() \* 0.55, 1.8 + Math.random() \* 2.8),   
 new THREE.MeshLambertMaterial({ color: isIce ? 0x90caf9 : 0xeef5f9 })   
 );   
 drift.position.set(nx, isIce ? 0.55 : 0.18, nz);   
@@ -913,30 +913,30 @@ zombiesLeftToSpawn: 14,
 dmgCooldown: 0   
 };   
   
-const PLAYER_EYE_HEIGHT = 1.7;   
-const PLAYER_RADIUS = 0.55;   
-const JUMP_VELOCITY = 9.7;   
+const PLAYER\_EYE\_HEIGHT = 1.7;   
+const PLAYER\_RADIUS = 0.55;   
+const JUMP\_VELOCITY = 9.7;   
 const GRAVITY = 28;   
-const BLOOD_STAIN_LIFETIME = 60.0; // 1 minute expiration   
-const BLOOD_STAIN_FADE_TIME = 5.0;   
-const MAX_BLOOD_STAINS = 60;   
-const MAX_BLOOD_PARTICLES = 150;   
+const BLOOD\_STAIN\_LIFETIME = 60.0; // 1 minute expiration   
+const BLOOD\_STAIN\_FADE\_TIME = 5.0;   
+const MAX\_BLOOD\_STAINS = 60;   
+const MAX\_BLOOD\_PARTICLES = 150;   
   
-const player = { x: 0, y: PLAYER_EYE_HEIGHT, z: 6 };   
+const player = { x: 0, y: PLAYER\_EYE\_HEIGHT, z: 6 };   
 const keys = {};   
-const resources = [];   
-const zombies = [];   
-const structures = [];   
-const bloodParticles = [];   
-const bloodStains = [];   
+const resources = \[\];   
+const zombies = \[\];   
+const structures = \[\];   
+const bloodParticles = \[\];   
+const bloodStains = \[\];   
   
 // Shared geometries for particles and bloodstains to avoid leaks   
 const bloodGeo = new THREE.BoxGeometry(0.14, 0.14, 0.14);   
 const stainGeo = new THREE.BoxGeometry(1, 0.02, 1);   
-const sharedGeos = new Set([bloodGeo, stainGeo]);   
+const sharedGeos = new Set(\[bloodGeo, stainGeo\]);   
   
-const bloodColors = [0xb71c1c, 0xc62828, 0xd32f2f, 0x8e0000];   
-const stainColors = [0x6e0d0d, 0x8e0000, 0x5c0a0a, 0x9b111e];   
+const bloodColors = \[0xb71c1c, 0xc62828, 0xd32f2f, 0x8e0000\];   
+const stainColors = \[0x6e0d0d, 0x8e0000, 0x5c0a0a, 0x9b111e\];   
   
 function disposeBloodStain(entry) {   
 scene.remove(entry.group);   
@@ -945,67 +945,67 @@ disposeObject3D(entry.group, sharedGeos);
   
 function spawnBloodStain(x, z) {   
 // Enforce max active bloodstains   
-while (bloodStains.length >= MAX_BLOOD_STAINS) {   
+while (bloodStains.length \>= MAX\_BLOOD\_STAINS) {   
 const oldest = bloodStains.shift();   
 if (oldest) disposeBloodStain(oldest);   
 }   
   
 const group = new THREE.Group();   
-const materials = [];   
-const mainRadius = 0.55 + Math.random() * 0.35;   
-const blobs = 5 + Math.floor(Math.random() * 4);   
-for (let i = 0; i < blobs; i++) {   
-const color = stainColors[Math.floor(Math.random() * stainColors.length)];   
+const materials = \[\];   
+const mainRadius = 0.55 + Math.random() \* 0.35;   
+const blobs = 5 + Math.floor(Math.random() \* 4);   
+for (let i = 0; i \< blobs; i++) {   
+const color = stainColors\[Math.floor(Math.random() \* stainColors.length)\];   
 const mat = new THREE.MeshLambertMaterial({ color, transparent: true, opacity: 0.88 });   
 materials.push(mat);   
-const w = i === 0 ? mainRadius * 1.6 : (0.25 + Math.random() * 0.55);   
-const d = i === 0 ? mainRadius * 1.4 : (0.25 + Math.random() * 0.55);   
+const w = i === 0 ? mainRadius \* 1.6 : (0.25 + Math.random() \* 0.55);   
+const d = i === 0 ? mainRadius \* 1.4 : (0.25 + Math.random() \* 0.55);   
 const mesh = new THREE.Mesh(stainGeo, mat);   
 mesh.scale.set(w, 1, d);   
-const angle = Math.random() * Math.PI * 2;   
-const dist = i === 0 ? 0 : (0.2 + Math.random() * 0.7);   
-mesh.position.set(Math.cos(angle) * dist, 0.015 + i * 0.001, Math.sin(angle) * dist);   
-mesh.rotation.y = Math.random() * Math.PI;   
+const angle = Math.random() \* Math.PI \* 2;   
+const dist = i === 0 ? 0 : (0.2 + Math.random() \* 0.7);   
+mesh.position.set(Math.cos(angle) \* dist, 0.015 + i \* 0.001, Math.sin(angle) \* dist);   
+mesh.rotation.y = Math.random() \* Math.PI;   
 mesh.receiveShadow = true;   
 group.add(mesh);   
 }   
 group.position.set(x, 0, z);   
 scene.add(group);   
-bloodStains.push({ group, materials, life: BLOOD_STAIN_LIFETIME });   
+bloodStains.push({ group, materials, life: BLOOD\_STAIN\_LIFETIME });   
 }   
   
 function spawnBloodParticles(x, y, z, dirX, dirZ, count) {   
-for (let i = 0; i < count; i++) {   
-if (bloodParticles.length >= MAX_BLOOD_PARTICLES) {   
+for (let i = 0; i \< count; i++) {   
+if (bloodParticles.length \>= MAX\_BLOOD\_PARTICLES) {   
 const old = bloodParticles.shift();   
 if (old) {   
 scene.remove(old.mesh);   
 old.mesh.material.dispose();   
 }   
 }   
-const color = bloodColors[Math.floor(Math.random() * bloodColors.length)];   
+const color = bloodColors\[Math.floor(Math.random() \* bloodColors.length)\];   
 const mat = new THREE.MeshLambertMaterial({ color, transparent: true, opacity: 1 });   
 const mesh = new THREE.Mesh(bloodGeo, mat);   
-const scale = 0.5 + Math.random() * 0.9;   
+const scale = 0.5 + Math.random() \* 0.9;   
 mesh.scale.set(scale, scale, scale);   
-mesh.position.set(x + (Math.random() - 0.5) * 0.45, y + (Math.random() - 0.5) * 0.55, z + (Math.random() - 0.5) * 0.45);   
+mesh.position.set(x + (Math.random() - 0.5) \* 0.45, y + (Math.random() - 0.5) \* 0.55, z + (Math.random() - 0.5) \* 0.45);   
 scene.add(mesh);   
 bloodParticles.push({   
 mesh,   
-vx: dirX * (2.2 + Math.random() * 2.8) + (Math.random() - 0.5) * 3.6,   
-vy: 2.0 + Math.random() * 4.2,   
-vz: dirZ * (2.2 + Math.random() * 2.8) + (Math.random() - 0.5) * 3.6,   
-life: 0.45 + Math.random() * 0.45,   
+vx: dirX \* (2.2 + Math.random() \* 2.8) + (Math.random() - 0.5) \* 3.6,   
+vy: 2.0 + Math.random() \* 4.2,   
+vz: dirZ \* (2.2 + Math.random() \* 2.8) + (Math.random() - 0.5) \* 3.6,   
+life: 0.45 + Math.random() \* 0.45,   
 maxLife: 0.9   
 });   
 }   
 }   
   
 function flashZombieHit(z) {   
-if (!z || !z.mesh) return;   
-if (!z.baseEmissives) {   
-z.baseEmissives = [];   
-z.mesh.traverse(obj => {   
+if (\!z || \!z.mesh) return;   
+if (\!z.baseEmissives) {   
+z.baseEmissives = \[\];   
+z.mesh.traverse(obj =\> {   
 if (obj.isMesh && obj.material && obj.material.emissive) {   
 z.baseEmissives.push({ mat: obj.material, hex: obj.material.emissive.getHex() });   
 }   
@@ -1018,11 +1018,11 @@ z.hitFlashTimer = 0.11;
 }   
   
 function updateZombieHpBar(z) {   
-if (!z || !z.hpBarFill) return;   
+if (\!z || \!z.hpBarFill) return;   
 const ratio = Math.max(0, Math.min(1, z.hp / (z.maxHp || 40)));   
 z.hpBarFill.scale.x = Math.max(0.001, ratio);   
-z.hpBarFill.position.x = -(1 - ratio) * 0.42;   
-const col = ratio > 0.5 ? 0x4caf50 : (ratio > 0.25 ? 0xffc107 : 0xf44336);   
+z.hpBarFill.position.x = -(1 - ratio) \* 0.42;   
+const col = ratio \> 0.5 ? 0x4caf50 : (ratio \> 0.25 ? 0xffc107 : 0xf44336);   
 z.hpBarFill.material.color.setHex(col);   
 }   
   
@@ -1030,8 +1030,8 @@ function showMsg(t) {
 const el = document.getElementById('msg');   
 el.textContent = t;   
 el.style.opacity = '1';   
-clearTimeout(el._t);   
-el._t = setTimeout(() => { el.style.opacity = '0'; }, 1800);   
+clearTimeout(el.\_t);   
+el.\_t = setTimeout(() =\> { el.style.opacity = '0'; }, 1800);   
 }   
   
 function triggerGameOver(msg) {   
@@ -1044,7 +1044,7 @@ ov.querySelector('h1').textContent = 'YOU DIED';
 ov.querySelector('p').textContent = 'Reached Wave ' + state.wave + ' with ' + state.kills + ' kills. Refresh or tap below to retry.';   
 const btn = ov.querySelector('button');   
 btn.textContent = 'RESTART';   
-btn.onclick = () => location.reload();   
+btn.onclick = () =\> location.reload();   
 if (msg) showMsg(msg);   
 }   
   
@@ -1058,18 +1058,18 @@ document.getElementById('wood-txt').textContent = state.wood;
 document.getElementById('stone-txt').textContent = state.stone;   
 document.getElementById('scrap-txt').textContent = state.scrap;   
 if (state.weaponMode === 'gun') {   
-document.getElementById('weapon-txt').textContent = 'Voxel Pistol (' + state.gunDmg + ' body / 1-shot head) Ã Â¢Ã Â Ã Â¢ ' + (state.reloading ? 'Reloading...' : (state.ammo + '/' + state.maxAmmo + ' [' + state.reserveAmmo + ']'));   
+document.getElementById('weapon-txt').textContent = 'Voxel Pistol (' + state.gunDmg + ' body / 1-shot head) Ã Â¢Ã Â Ã Â¢ ' + (state.reloading ? 'Reloading...' : (state.ammo + '/' + state.maxAmmo + ' \[' + state.reserveAmmo + '\]'));   
 } else if (state.weaponMode === 'bat') {   
 document.getElementById('weapon-txt').textContent = 'Voxel Bat (' + state.batDmg + ' dmg + knockback)';   
 } else {   
 document.getElementById('weapon-txt').textContent = state.hasSword ? 'Voxel Blade (35 dmg)' : 'Fists (15 dmg)';   
 }   
 const gunBtn = document.getElementById('toggle-gun');   
-if (gunBtn) gunBtn.textContent = state.weaponMode === 'gun' ? '[Q/5] Melee' : '[Q/5] Gun (' + state.ammo + '/' + state.maxAmmo + ')';   
+if (gunBtn) gunBtn.textContent = state.weaponMode === 'gun' ? '\[Q/5\] Melee' : '\[Q/5\] Gun (' + state.ammo + '/' + state.maxAmmo + ')';   
 const lanternBtn = document.getElementById('toggle-lantern');   
-if (lanternBtn) lanternBtn.textContent = state.lanternOn ? '[L/7] Lantern (On)' : '[L/7] Lantern (Off)';   
+if (lanternBtn) lanternBtn.textContent = state.lanternOn ? '\[L/7\] Lantern (On)' : '\[L/7\] Lantern (Off)';   
 const batBtn = document.getElementById('toggle-bat');   
-if (batBtn) batBtn.textContent = state.weaponMode === 'bat' ? '[B/6] Melee' : '[B/6] Bat';   
+if (batBtn) batBtn.textContent = state.weaponMode === 'bat' ? '\[B/6\] Melee' : '\[B/6\] Bat';   
 }   
   
 // Hand/Tool viewmodel   
@@ -1130,7 +1130,7 @@ const lanternCoreMat = new THREE.MeshBasicMaterial({ color: 0xffd54f });
 const lanternCore = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.16, 0.11), lanternCoreMat);   
 lanternGroup.add(lanternCore);   
 const lanternFrameGeo = new THREE.BoxGeometry(0.02, 0.18, 0.02);   
-[[-0.065, -0.065], [0.065, -0.065], [-0.065, 0.065], [0.065, 0.065]].forEach(([px, pz]) => {   
+\[\[-0.065, -0.065\], \[0.065, -0.065\], \[-0.065, 0.065\], \[0.065, 0.065\]\].forEach((\[px, pz\]) =\> {   
 const post = new THREE.Mesh(lanternFrameGeo, lanternMetalMat);   
 post.position.set(px, 0, pz);   
 lanternGroup.add(post);   
@@ -1141,12 +1141,12 @@ lanternGroup.add(lanternLight);
 camera.add(lanternGroup);   
 let lanternFlickerTime = 0;   
   
-const tracers = [];   
+const tracers = \[\];   
 function spawnTracer(fromX, fromY, fromZ, toX, toY, toZ) {   
-const geom = new THREE.BufferGeometry().setFromPoints([   
+const geom = new THREE.BufferGeometry().setFromPoints(\[   
 new THREE.Vector3(fromX, fromY, fromZ),   
 new THREE.Vector3(toX, toY, toZ)   
-]);   
+\]);   
 const mat = new THREE.LineBasicMaterial({ color: 0xffe082, transparent: true, opacity: 0.9 });   
 const line = new THREE.Line(geom, mat);   
 scene.add(line);   
@@ -1158,13 +1158,13 @@ const isGun = state.weaponMode === 'gun';
 const isBat = state.weaponMode === 'bat';   
 gunGroup.visible = isGun;   
 batGroup.visible = isBat;   
-handMesh.visible = !isGun;   
-bladeMesh.visible = !isGun && !isBat && state.hasSword;   
+handMesh.visible = \!isGun;   
+bladeMesh.visible = \!isGun && \!isBat && state.hasSword;   
 }   
   
 function startReload() {   
-if (!state.playing || state.weaponMode !== 'gun') return;   
-if (state.reloading || state.ammo >= state.maxAmmo || state.reserveAmmo <= 0) return;   
+if (\!state.playing || state.weaponMode \!== 'gun') return;   
+if (state.reloading || state.ammo \>= state.maxAmmo || state.reserveAmmo \<= 0) return;   
 state.reloading = true;   
 state.reloadTimer = 1.05;   
 state.autoReloadTimer = 0;   
@@ -1182,7 +1182,7 @@ updateHUD();
 };   
   
 window.toggleLantern = function() {   
-state.lanternOn = !state.lanternOn;   
+state.lanternOn = \!state.lanternOn;   
 lanternLight.visible = state.lanternOn;   
 lanternCoreMat.color.setHex(state.lanternOn ? 0xffd54f : 0x455a64);   
 showMsg(state.lanternOn ? 'Lantern On' : 'Lantern Off');   
@@ -1225,19 +1225,19 @@ scene.add(g);
 resources.push({ type, mesh: g, hp: 30, x, z, topY, hitScaleTimer: 0, r: type === 'wood' ? 0.6 : (type === 'stone' ? 0.85 : 0.8) });   
 }   
   
-for (let i = 0; i < 24; i++) {   
-const a = Math.random() * Math.PI * 2;   
-const r = 8 + Math.random() * 34;   
-const types = ['wood', 'wood', 'stone', 'scrap'];   
-spawnResource(types[i % types.length], Math.cos(a) * r, Math.sin(a) * r);   
+for (let i = 0; i \< 24; i++) {   
+const a = Math.random() \* Math.PI \* 2;   
+const r = 8 + Math.random() \* 34;   
+const types = \['wood', 'wood', 'stone', 'scrap'\];   
+spawnResource(types\[i % types.length\], Math.cos(a) \* r, Math.sin(a) \* r);   
 }   
   
 function spawnZombie() {   
-const a = Math.random() * Math.PI * 2;   
-const r = 24 + Math.random() * 14;   
-const x = player.x + Math.cos(a) * r;   
-const z = player.z + Math.sin(a) * r;   
-const isRunner = Math.random() < Math.min(0.45, 0.22 + (state.wave - 1) * 0.05);   
+const a = Math.random() \* Math.PI \* 2;   
+const r = 24 + Math.random() \* 14;   
+const x = player.x + Math.cos(a) \* r;   
+const z = player.z + Math.sin(a) \* r;   
+const isRunner = Math.random() \< Math.min(0.45, 0.22 + (state.wave - 1) \* 0.05);   
   
 const g = new THREE.Group();   
 const legsColor = isRunner ? 0x2d2428 : 0x37474f;   
@@ -1266,10 +1266,10 @@ g.rotation.order = 'YXZ';
 g.position.set(x, 0, z);   
 scene.add(g);   
   
-const baseMaxHp = 40 + (state.wave - 1) * 15;   
-const maxHp = isRunner ? Math.round(baseMaxHp * 0.6) : baseMaxHp;   
-const baseSpeed = 2.3 + Math.min(2.2, (state.wave - 1) * 0.35);   
-const speed = isRunner ? baseSpeed * 1.65 : baseSpeed;   
+const baseMaxHp = 40 + (state.wave - 1) \* 15;   
+const maxHp = isRunner ? Math.round(baseMaxHp \* 0.6) : baseMaxHp;   
+const baseSpeed = 2.3 + Math.min(2.2, (state.wave - 1) \* 0.35);   
+const speed = isRunner ? baseSpeed \* 1.65 : baseSpeed;   
 const hpBarGroup = new THREE.Group();   
 const hpBg = new THREE.Mesh(   
 new THREE.PlaneGeometry(0.92, 0.14),   
@@ -1300,22 +1300,22 @@ x, z, r: isRunner ? 0.48 : 0.55,
 facing: Math.atan2(player.x - x, player.z - z),   
 alerted: false,   
 loseSightTimer: 0,   
-wanderAngle: Math.random() * Math.PI * 2,   
-wanderTimer: 1.5 + Math.random() * 2.5,   
+wanderAngle: Math.random() \* Math.PI \* 2,   
+wanderTimer: 1.5 + Math.random() \* 2.5,   
 y: 0, vx: 0, vy: 0, vz: 0,   
 kbState: 'none', kbTimer: 0, kbDuration: 0.75,   
 fallPitch: 0, fallRoll: 0, targetPitch: -Math.PI / 2, targetRoll: 0, kbSpin: 0,   
 lungeTimer: 0, lungeDuration: 0.34, lungeVx: 0, lungeVz: 0, lungeHasHit: false,   
 attackAnimTimer: 0,   
-moanTimer: 2.0 + Math.random() * 6.0,   
+moanTimer: 2.0 + Math.random() \* 6.0,   
 alertSfxCooldown: 0   
 });   
 }   
   
 function placeStructure(type) {   
 const fx = -Math.sin(state.yaw), fz = -Math.cos(state.yaw);   
-const x = player.x + fx * 3.0;   
-const z = player.z + fz * 3.0;   
+const x = player.x + fx \* 3.0;   
+const z = player.z + fz \* 3.0;   
 const g = new THREE.Group();   
 if (type === 'wall') {   
 const w = makeBox(3.0, 1.8, 0.6, 0x8d6e63);   
@@ -1336,32 +1336,32 @@ scene.add(g);
 }   
   
 window.craft = function(kind) {   
-if (!state.playing) return;   
-if (kind === 'sword' && !state.hasSword && state.wood >= 2 && state.stone >= 1) {   
+if (\!state.playing) return;   
+if (kind === 'sword' && \!state.hasSword && state.wood \>= 2 && state.stone \>= 1) {   
 state.wood -= 2; state.stone -= 1; state.hasSword = true; state.dmg = 35;   
 updateWeaponVisibility();   
-showMsg('Crafted Voxel Blade!');   
-} else if (kind === 'wall' && state.wood >= 3) {   
-state.wood -= 3; placeStructure('wall'); showMsg('Placed Barricade!');   
-} else if (kind === 'med' && state.wood >= 2 && state.scrap >= 1) {   
+showMsg('Crafted Voxel Blade\!');   
+} else if (kind === 'wall' && state.wood \>= 3) {   
+state.wood -= 3; placeStructure('wall'); showMsg('Placed Barricade\!');   
+} else if (kind === 'med' && state.wood \>= 2 && state.scrap \>= 1) {   
 state.wood -= 2; state.scrap -= 1; state.hp = Math.min(100, state.hp + 40);   
 showMsg('Used Medkit (+40 HP)');   
-} else if (kind === 'fire' && state.wood >= 4 && state.stone >= 2) {   
+} else if (kind === 'fire' && state.wood \>= 4 && state.stone \>= 2) {   
 state.wood -= 4; state.stone -= 2; placeStructure('fire');   
 showMsg('Lit Campfire (heals nearby)');   
 } else {   
-showMsg('Not enough materials!');   
+showMsg('Not enough materials\!');   
 }   
 updateHUD();   
 };   
   
 function segIntersectsCircle(x1, z1, x2, z2, cx, cz, cr) {   
 const dx = x2 - x1, dz = z2 - z1;   
-const lenSq = dx * dx + dz * dz;   
-if (lenSq < 1e-6) return false;   
-const t = Math.max(0, Math.min(1, ((cx - x1) * dx + (cz - z1) * dz) / lenSq));   
-const px = x1 + t * dx, pz = z1 + t * dz;   
-return Math.hypot(cx - px, cz - pz) < cr;   
+const lenSq = dx \* dx + dz \* dz;   
+if (lenSq \< 1e-6) return false;   
+const t = Math.max(0, Math.min(1, ((cx - x1) \* dx + (cz - z1) \* dz) / lenSq));   
+const px = x1 + t \* dx, pz = z1 + t \* dz;   
+return Math.hypot(cx - px, cz - pz) \< cr;   
 }   
   
 function hasLineOfSight(x1, z1, x2, z2) {   
@@ -1369,7 +1369,7 @@ for (const s of structures) {
 if (s.type === 'wall' && segIntersectsCircle(x1, z1, x2, z2, s.x, s.z, 1.1)) return false;   
 }   
 for (const r of resources) {   
-if (segIntersectsCircle(x1, z1, x2, z2, r.x, r.z, r.r * 0.85)) return false;   
+if (segIntersectsCircle(x1, z1, x2, z2, r.x, r.z, r.r \* 0.85)) return false;   
 }   
 return true;   
 }   
@@ -1377,24 +1377,24 @@ return true;
 function canZombieSeePlayer(z) {   
 const dx = player.x - z.x, dz = player.z - z.z;   
 const dist = Math.hypot(dx, dz);   
-if (dist > 18) return false;   
-if (!hasLineOfSight(z.x, z.z, player.x, player.z)) return false;   
-if (dist < 6.0) return true;   
+if (dist \> 18) return false;   
+if (\!hasLineOfSight(z.x, z.z, player.x, player.z)) return false;   
+if (dist \< 6.0) return true;   
 const fx = Math.sin(z.facing), fz = Math.cos(z.facing);   
-const dot = (dx * fx + dz * fz) / (dist || 1);   
-return dot > 0.42;   
+const dot = (dx \* fx + dz \* fz) / (dist || 1);   
+return dot \> 0.42;   
 }   
   
 function pushOutOfCircle(ent, r, cx, cz, cr) {   
 const dx = ent.x - cx, dz = ent.z - cz;   
 const dist = Math.hypot(dx, dz);   
 const minDist = r + cr;   
-if (dist < minDist) {   
-if (dist < 1e-4) ent.x += minDist;   
+if (dist \< minDist) {   
+if (dist \< 1e-4) ent.x += minDist;   
 else {   
 const push = minDist - dist;   
-ent.x += (dx / dist) * push;   
-ent.z += (dz / dist) * push;   
+ent.x += (dx / dist) \* push;   
+ent.z += (dz / dist) \* push;   
 }   
 }   
 }   
@@ -1403,13 +1403,13 @@ function getGroundHeightAt(x, z, feetY) {
 let groundY = 0;   
 const stepTolerance = 0.18;   
 for (const r of resources) {   
-if (Math.hypot(x - r.x, z - r.z) < r.r + PLAYER_RADIUS * 0.65 && r.topY <= feetY + stepTolerance) {   
+if (Math.hypot(x - r.x, z - r.z) \< r.r + PLAYER\_RADIUS \* 0.65 && r.topY \<= feetY + stepTolerance) {   
 groundY = Math.max(groundY, r.topY);   
 }   
 }   
 for (const s of structures) {   
 const sr = s.type === 'wall' ? 1.35 : 0.65;   
-if (Math.hypot(x - s.x, z - s.z) < sr + PLAYER_RADIUS * 0.65 && s.topY <= feetY + stepTolerance) {   
+if (Math.hypot(x - s.x, z - s.z) \< sr + PLAYER\_RADIUS \* 0.65 && s.topY \<= feetY + stepTolerance) {   
 groundY = Math.max(groundY, s.topY);   
 }   
 }   
@@ -1417,27 +1417,27 @@ return groundY;
 }   
   
 function resolveUnitCollisions(ent, radius, selfZombie) {   
-const isPlayer = !selfZombie;   
-const feetY = isPlayer ? (ent.y - PLAYER_EYE_HEIGHT) : 0;   
+const isPlayer = \!selfZombie;   
+const feetY = isPlayer ? (ent.y - PLAYER\_EYE\_HEIGHT) : 0;   
 for (const r of resources) {   
-if (!isPlayer || feetY < r.topY - 0.15) pushOutOfCircle(ent, radius, r.x, r.z, r.r);   
+if (\!isPlayer || feetY \< r.topY - 0.15) pushOutOfCircle(ent, radius, r.x, r.z, r.r);   
 }   
 for (const s of structures) {   
 const sr = s.type === 'wall' ? 1.35 : 0.65;   
-if (!isPlayer || feetY < s.topY - 0.15) pushOutOfCircle(ent, radius, s.x, s.z, sr);   
+if (\!isPlayer || feetY \< s.topY - 0.15) pushOutOfCircle(ent, radius, s.x, s.z, sr);   
 }   
 for (const oz of zombies) {   
 if (oz === selfZombie) continue;   
 pushOutOfCircle(ent, radius, oz.x, oz.z, oz.r);   
 }   
-if (selfZombie) pushOutOfCircle(ent, radius, player.x, player.z, PLAYER_RADIUS);   
+if (selfZombie) pushOutOfCircle(ent, radius, player.x, player.z, PLAYER\_RADIUS);   
 ent.x = Math.max(-46, Math.min(46, ent.x));   
 ent.z = Math.max(-46, Math.min(46, ent.z));   
 }   
   
 function killZombie(z, idx, fx, fz, pushDist) {   
-z.x += fx * pushDist;   
-z.z += fz * pushDist;   
+z.x += fx \* pushDist;   
+z.z += fz \* pushDist;   
 resolveUnitCollisions(z, z.r, z);   
 z.mesh.position.set(z.x, 0, z.z);   
 spawnBloodStain(z.x, z.z);   
@@ -1450,34 +1450,34 @@ state.scrap += 1;
   
 function applyKnockback(z, kx, kz, fx, fz) {   
 let klen = Math.hypot(kx, kz);   
-if (klen < 1e-4) { kx = z.x - player.x; kz = z.z - player.z; klen = Math.hypot(kx, kz); }   
-if (klen < 1e-4) { kx = fx; kz = fz; klen = Math.hypot(kx, kz) || 1; }   
+if (klen \< 1e-4) { kx = z.x - player.x; kz = z.z - player.z; klen = Math.hypot(kx, kz); }   
+if (klen \< 1e-4) { kx = fx; kz = fz; klen = Math.hypot(kx, kz) || 1; }   
 const dirX = kx / klen, dirZ = kz / klen;   
 const sinF = Math.sin(z.facing), cosF = Math.cos(z.facing);   
-const localForward = dirX * sinF + dirZ * cosF;   
-const localRight = dirX * cosF - dirZ * sinF;   
+const localForward = dirX \* sinF + dirZ \* cosF;   
+const localRight = dirX \* cosF - dirZ \* sinF;   
 const fallMag = Math.PI / 2;   
-z.targetPitch = localForward * fallMag;   
-z.targetRoll = -localRight * fallMag;   
-z.kbSpin = (localRight * 1.4) + (Math.random() - 0.5) * 1.2;   
+z.targetPitch = localForward \* fallMag;   
+z.targetRoll = -localRight \* fallMag;   
+z.kbSpin = (localRight \* 1.4) + (Math.random() - 0.5) \* 1.2;   
 z.kbState = 'knockback';   
 z.kbTimer = 0;   
-z.vx = dirX * 11.5;   
-z.vz = dirZ * 11.5;   
+z.vx = dirX \* 11.5;   
+z.vz = dirZ \* 11.5;   
 z.vy = 5.2;   
 z.y = Math.max(z.y, 0.05);   
 }   
   
 function performAction() {   
-if (!state.playing) return;   
+if (\!state.playing) return;   
 const fx = -Math.sin(state.yaw), fz = -Math.cos(state.yaw);   
   
 if (state.weaponMode === 'gun') {   
-if (state.reloading || state.fireCooldown > 0) return;   
-if (state.ammo <= 0) {   
+if (state.reloading || state.fireCooldown \> 0) return;   
+if (state.ammo \<= 0) {   
 playEmptyClick();   
-if (state.reserveAmmo > 0) startReload();   
-else showMsg('Out of ammo!');   
+if (state.reserveAmmo \> 0) startReload();   
+else showMsg('Out of ammo\!');   
 return;   
 }   
 state.ammo--;   
@@ -1490,45 +1490,45 @@ playGunshot();
 const maxRange = 45;   
 let hitIdx = -1, hitDist = maxRange, hitHead = false, hitYVal = player.y - 0.15;   
 const pitchSlope = Math.tan(state.pitch);   
-for (let i = 0; i < zombies.length; i++) {   
-const z = zombies[i];   
+for (let i = 0; i \< zombies.length; i++) {   
+const z = zombies\[i\];   
 const dx = z.x - player.x, dz = z.z - player.z;   
-const proj = dx * fx + dz * fz;   
-if (proj <= 0 || proj > hitDist) continue;   
-const perp = Math.abs(dx * (-fz) + dz * fx);   
-if (perp < z.r + 0.55) {   
-const rayY = player.y + pitchSlope * proj;   
-const isHeadshot = rayY > 1.85 && rayY <= 2.35 && perp < 0.45;   
+const proj = dx \* fx + dz \* fz;   
+if (proj \<= 0 || proj \> hitDist) continue;   
+const perp = Math.abs(dx \* (-fz) + dz \* fx);   
+if (perp \< z.r + 0.55) {   
+const rayY = player.y + pitchSlope \* proj;   
+const isHeadshot = rayY \> 1.85 && rayY \<= 2.35 && perp \< 0.45;   
 hitDist = proj; hitIdx = i; hitHead = isHeadshot; hitYVal = rayY;   
 }   
 }   
   
-const endX = player.x + fx * hitDist;   
-const endZ = player.z + fz * hitDist;   
+const endX = player.x + fx \* hitDist;   
+const endZ = player.z + fz \* hitDist;   
 const endY = Math.max(0.2, Math.min(4.0, hitYVal));   
-spawnTracer(player.x + fx * 0.7, player.y - 0.14, player.z + fz * 0.7, endX, endY, endZ);   
+spawnTracer(player.x + fx \* 0.7, player.y - 0.14, player.z + fz \* 0.7, endX, endY, endZ);   
   
-if (hitIdx >= 0) {   
-const z = zombies[hitIdx];   
+if (hitIdx \>= 0) {   
+const z = zombies\[hitIdx\];   
 const dmgDealt = hitHead ? z.hp : state.gunDmg;   
 z.hp -= dmgDealt;   
-const killed = z.hp <= 0;   
-setTimeout(() => playGunImpactZombie(killed), 25);   
+const killed = z.hp \<= 0;   
+setTimeout(() =\> playGunImpactZombie(killed), 25);   
 spawnBloodParticles(z.x, hitHead ? 2.0 : 1.35, z.z, fx, fz, killed ? (hitHead ? 34 : 28) : 16);   
-if (!killed) flashZombieHit(z);   
+if (\!killed) flashZombieHit(z);   
 z.alerted = true;   
 z.loseSightTimer = 8.0;   
 if (killed) {   
 killZombie(z, hitIdx, fx, fz, 1.45);   
 state.reserveAmmo += 4;   
-showMsg(hitHead ? 'HEADSHOT! +1 Scrap, +4 Ammo' : 'Zombie eliminated! +1 Scrap, +4 Ammo');   
+showMsg(hitHead ? 'HEADSHOT\! +1 Scrap, +4 Ammo' : 'Zombie eliminated\! +1 Scrap, +4 Ammo');   
 } else {   
 applyKnockback(z, z.x - endX, z.z - endZ, fx, fz);   
 updateZombieHpBar(z);   
-showMsg('Shot hit! (' + z.hp + ' HP left)');   
+showMsg('Shot hit\! (' + z.hp + ' HP left)');   
 }   
 }   
-if (state.ammo === 0 && state.reserveAmmo > 0) {   
+if (state.ammo === 0 && state.reserveAmmo \> 0) {   
 state.autoReloadTimer = 0.18;   
 }   
 updateHUD();   
@@ -1539,49 +1539,49 @@ state.swingTimer = 0.22;
 const isBat = state.weaponMode === 'bat';   
 playSwing(isBat || state.hasSword);   
   
-for (let i = zombies.length - 1; i >= 0; i--) {   
-const z = zombies[i];   
+for (let i = zombies.length - 1; i \>= 0; i--) {   
+const z = zombies\[i\];   
 const dx = z.x - player.x, dz = z.z - player.z;   
 const dist = Math.hypot(dx, dz);   
-const dot = (dx * fx + dz * fz) / (dist || 1);   
-if (dist < (isBat ? 3.9 : 3.6) && dot > (isBat ? 0.30 : 0.35)) {   
+const dot = (dx \* fx + dz \* fz) / (dist || 1);   
+if (dist \< (isBat ? 3.9 : 3.6) && dot \> (isBat ? 0.30 : 0.35)) {   
 z.hp -= isBat ? state.batDmg : state.dmg;   
-const killed = z.hp <= 0;   
+const killed = z.hp \<= 0;   
 playHitZombie(killed);   
 spawnBloodParticles(z.x, 1.35, z.z, fx, fz, killed ? 24 : 12);   
-if (!killed) flashZombieHit(z);   
+if (\!killed) flashZombieHit(z);   
 z.alerted = true; z.loseSightTimer = 5.0;   
 if (killed) {   
 killZombie(z, i, fx, fz, 1.1);   
-showMsg('Zombie eliminated! +1 Scrap');   
+showMsg('Zombie eliminated\! +1 Scrap');   
 } else if (isBat) {   
 applyKnockback(z, z.x - player.x, z.z - player.z, fx, fz);   
 updateZombieHpBar(z);   
-showMsg('Bat hit! (' + z.hp + ' HP left)');   
+showMsg('Bat hit\! (' + z.hp + ' HP left)');   
 } else {   
-z.x += fx * 1.1; z.z += fz * 1.1;   
+z.x += fx \* 1.1; z.z += fz \* 1.1;   
 resolveUnitCollisions(z, z.r, z);   
 z.mesh.position.set(z.x, 0, z.z);   
 updateZombieHpBar(z);   
-showMsg('Hit! (' + z.hp + ' HP left)');   
+showMsg('Hit\! (' + z.hp + ' HP left)');   
 }   
 updateHUD();   
 return;   
 }   
 }   
   
-for (let i = resources.length - 1; i >= 0; i--) {   
-const r = resources[i];   
+for (let i = resources.length - 1; i \>= 0; i--) {   
+const r = resources\[i\];   
 const dx = r.x - player.x, dz = r.z - player.z;   
 const dist = Math.hypot(dx, dz);   
-const dot = (dx * fx + dz * fz) / (dist || 1);   
-if (dist < 4.2 && dot > 0.3) {   
+const dot = (dx \* fx + dz \* fz) / (dist || 1);   
+if (dist \< 4.2 && dot \> 0.3) {   
 playHitResource(r.type);   
 r.hp -= 15;   
 r.mesh.scale.set(0.92, 0.92, 0.92);   
 r.hitScaleTimer = 0.09;   
-if (r.hp <= 0) {   
-state[r.type] += 2;   
+if (r.hp \<= 0) {   
+state\[r.type\] += 2;   
 showMsg('Gathered +2 ' + r.type);   
 scene.remove(r.mesh);   
 disposeObject3D(r.mesh, sharedGeos);   
@@ -1594,17 +1594,17 @@ return;
 }   
   
 const muteBtn = document.getElementById('mute-btn');   
-muteBtn.addEventListener('mousedown', e => e.stopPropagation());   
-muteBtn.addEventListener('click', e => {   
+muteBtn.addEventListener('mousedown', e =\> e.stopPropagation());   
+muteBtn.addEventListener('click', e =\> {   
 e.stopPropagation();   
 ensureAudio();   
-setMuted(!audioMuted);   
+setMuted(\!audioMuted);   
 });   
   
 const startBtn = document.getElementById('start-btn');   
 startBtn.disabled = false;   
 startBtn.textContent = 'PLAY DEMO';   
-startBtn.addEventListener('click', () => {   
+startBtn.addEventListener('click', () =\> {   
 ensureAudio();   
 document.getElementById('overlay').style.display = 'none';   
 state.playing = true;   
@@ -1612,9 +1612,9 @@ safeRequestPointerLock(renderer.domElement);
 updateHUD();   
 });   
   
-document.addEventListener('keydown', e => {   
-keys[e.code] = true;   
-if (e.code === 'KeyM') { ensureAudio(); setMuted(!audioMuted); }   
+document.addEventListener('keydown', e =\> {   
+keys\[e.code\] = true;   
+if (e.code === 'KeyM') { ensureAudio(); setMuted(\!audioMuted); }   
 if (e.code === 'Digit1') window.craft('sword');   
 if (e.code === 'Digit2') window.craft('wall');   
 if (e.code === 'Digit3') window.craft('med');   
@@ -1624,32 +1624,32 @@ if (e.code === 'Digit6' || e.code === 'KeyB') window.toggleBat();
 if (e.code === 'KeyR') startReload();   
 if (e.code === 'Digit7' || e.code === 'KeyL') window.toggleLantern();   
 });   
-document.addEventListener('keyup', e => { keys[e.code] = false; });   
+document.addEventListener('keyup', e =\> { keys\[e.code\] = false; });   
   
-document.addEventListener('mousemove', e => {   
-if (!state.playing || document.pointerLockElement !== renderer.domElement) return;   
-state.yaw -= e.movementX * 0.0024;   
-state.pitch = Math.max(-1.2, Math.min(1.2, state.pitch - e.movementY * 0.0024));   
+document.addEventListener('mousemove', e =\> {   
+if (\!state.playing || document.pointerLockElement \!== renderer.domElement) return;   
+state.yaw -= e.movementX \* 0.0024;   
+state.pitch = Math.max(-1.2, Math.min(1.2, state.pitch - e.movementY \* 0.0024));   
 });   
   
-document.addEventListener('mousedown', e => {   
-if (!state.playing) return;   
+document.addEventListener('mousedown', e =\> {   
+if (\!state.playing) return;   
 if (e.target.tagName === 'BUTTON') return;   
 ensureAudio();   
-if (document.pointerLockElement !== renderer.domElement) safeRequestPointerLock(renderer.domElement);   
+if (document.pointerLockElement \!== renderer.domElement) safeRequestPointerLock(renderer.domElement);   
 performAction();   
 });   
   
-document.querySelectorAll('.tbtn[data-key]').forEach(btn => {   
+document.querySelectorAll('.tbtn\[data-key\]').forEach(btn =\> {   
 const k = btn.dataset.key;   
-btn.addEventListener('touchstart', e => { e.preventDefault(); ensureAudio(); keys[k] = true; });   
-btn.addEventListener('touchend', e => { e.preventDefault(); keys[k] = false; });   
+btn.addEventListener('touchstart', e =\> { e.preventDefault(); ensureAudio(); keys\[k\] = true; });   
+btn.addEventListener('touchend', e =\> { e.preventDefault(); keys\[k\] = false; });   
 });   
-document.getElementById('t-jump').addEventListener('touchstart', e => { e.preventDefault(); ensureAudio(); keys['Space'] = true; });   
-document.getElementById('t-jump').addEventListener('touchend', e => { e.preventDefault(); keys['Space'] = false; });   
-document.getElementById('t-hit').addEventListener('touchstart', e => { e.preventDefault(); ensureAudio(); performAction(); });   
+document.getElementById('t-jump').addEventListener('touchstart', e =\> { e.preventDefault(); ensureAudio(); keys\['Space'\] = true; });   
+document.getElementById('t-jump').addEventListener('touchend', e =\> { e.preventDefault(); keys\['Space'\] = false; });   
+document.getElementById('t-hit').addEventListener('touchstart', e =\> { e.preventDefault(); ensureAudio(); performAction(); });   
   
-window.addEventListener('resize', () => {   
+window.addEventListener('resize', () =\> {   
 camera.aspect = window.innerWidth / window.innerHeight;   
 camera.updateProjectionMatrix();   
 renderer.setSize(window.innerWidth, window.innerHeight);   
@@ -1662,34 +1662,34 @@ const dt = Math.min(0.05, clock.getDelta());
 updateDayNight(dt);   
 if (state.lanternOn) {   
 lanternFlickerTime += dt;   
-lanternLight.intensity = 2.5 + Math.sin(lanternFlickerTime * 9.3) * 0.14 + Math.sin(lanternFlickerTime * 17.7) * 0.06;   
-lanternGroup.position.y = -0.26 + Math.sin(lanternFlickerTime * 3.0) * 0.008;   
+lanternLight.intensity = 2.5 + Math.sin(lanternFlickerTime \* 9.3) \* 0.14 + Math.sin(lanternFlickerTime \* 17.7) \* 0.06;   
+lanternGroup.position.y = -0.26 + Math.sin(lanternFlickerTime \* 3.0) \* 0.008;   
 }   
   
 if (state.playing) {   
-const sprinting = (keys['ShiftLeft'] || keys['ShiftRight']) && state.stam > 5;   
+const sprinting = (keys\['ShiftLeft'\] || keys\['ShiftRight'\]) && state.stam \> 5;   
 const speed = sprinting ? 9.5 : 5.5;   
 let mx = 0, mz = 0;   
 const fx = -Math.sin(state.yaw), fz = -Math.cos(state.yaw);   
 const rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);   
   
-if (keys['KeyW']) { mx += fx; mz += fz; }   
-if (keys['KeyS']) { mx -= fx; mz -= fz; }   
-if (keys['KeyA']) { mx -= rx; mz -= rz; }   
-if (keys['KeyD']) { mx += rx; mz += rz; }   
+if (keys\['KeyW'\]) { mx += fx; mz += fz; }   
+if (keys\['KeyS'\]) { mx -= fx; mz -= fz; }   
+if (keys\['KeyA'\]) { mx -= rx; mz -= rz; }   
+if (keys\['KeyD'\]) { mx += rx; mz += rz; }   
   
 const len = Math.hypot(mx, mz);   
-if (len > 0) {   
-player.x = Math.max(-46, Math.min(46, player.x + (mx / len) * speed * dt));   
-player.z = Math.max(-46, Math.min(46, player.z + (mz / len) * speed * dt));   
-if (sprinting) state.stam = Math.max(0, state.stam - 10 * dt);   
+if (len \> 0) {   
+player.x = Math.max(-46, Math.min(46, player.x + (mx / len) \* speed \* dt));   
+player.z = Math.max(-46, Math.min(46, player.z + (mz / len) \* speed \* dt));   
+if (sprinting) state.stam = Math.max(0, state.stam - 10 \* dt);   
 }   
-resolveUnitCollisions(player, PLAYER_RADIUS, null);   
-if (len === 0) state.stam = Math.min(100, state.stam + 18 * dt);   
+resolveUnitCollisions(player, PLAYER\_RADIUS, null);   
+if (len === 0) state.stam = Math.min(100, state.stam + 18 \* dt);   
   
-if (len > 0 && state.onGround) {   
+if (len \> 0 && state.onGround) {   
 state.stepTimer -= dt;   
-if (state.stepTimer <= 0) {   
+if (state.stepTimer \<= 0) {   
 playFootstep(sprinting);   
 state.stepTimer = sprinting ? 0.27 : 0.42;   
 }   
@@ -1697,15 +1697,15 @@ state.stepTimer = sprinting ? 0.27 : 0.42;
 state.stepTimer = Math.min(state.stepTimer, 0.12);   
 }   
   
-if (keys['Space'] && state.onGround) {   
-state.velY = JUMP_VELOCITY;   
+if (keys\['Space'\] && state.onGround) {   
+state.velY = JUMP\_VELOCITY;   
 state.onGround = false;   
 }   
-state.velY -= GRAVITY * dt;   
-player.y += state.velY * dt;   
-const floorY = getGroundHeightAt(player.x, player.z, player.y - PLAYER_EYE_HEIGHT);   
-if (player.y <= floorY + PLAYER_EYE_HEIGHT) {   
-player.y = floorY + PLAYER_EYE_HEIGHT;   
+state.velY -= GRAVITY \* dt;   
+player.y += state.velY \* dt;   
+const floorY = getGroundHeightAt(player.x, player.z, player.y - PLAYER\_EYE\_HEIGHT);   
+if (player.y \<= floorY + PLAYER\_EYE\_HEIGHT) {   
+player.y = floorY + PLAYER\_EYE\_HEIGHT;   
 state.velY = 0;   
 state.onGround = true;   
 } else {   
@@ -1713,39 +1713,39 @@ state.onGround = false;
 }   
   
 // Gun timers & recoil   
-if (state.fireCooldown > 0) state.fireCooldown = Math.max(0, state.fireCooldown - dt);   
-if (state.muzzleFlashTimer > 0) {   
+if (state.fireCooldown \> 0) state.fireCooldown = Math.max(0, state.fireCooldown - dt);   
+if (state.muzzleFlashTimer \> 0) {   
 state.muzzleFlashTimer -= dt;   
-if (state.muzzleFlashTimer <= 0) muzzleFlash.visible = false;   
+if (state.muzzleFlashTimer \<= 0) muzzleFlash.visible = false;   
 }   
-if (state.autoReloadTimer > 0) {   
+if (state.autoReloadTimer \> 0) {   
 state.autoReloadTimer -= dt;   
-if (state.autoReloadTimer <= 0) startReload();   
+if (state.autoReloadTimer \<= 0) startReload();   
 }   
 if (state.reloading) {   
 state.reloadTimer -= dt;   
-if (state.reloadTimer <= 0) {   
+if (state.reloadTimer \<= 0) {   
 const take = Math.min(state.maxAmmo - state.ammo, state.reserveAmmo);   
 state.ammo += take;   
 state.reserveAmmo -= take;   
 state.reloading = false;   
-showMsg('Reloaded!');   
+showMsg('Reloaded\!');   
 updateHUD();   
 }   
 }   
-if (state.recoilTimer > 0) {   
+if (state.recoilTimer \> 0) {   
 state.recoilTimer = Math.max(0, state.recoilTimer - dt);   
-const k = Math.sin((state.recoilTimer / 0.14) * Math.PI);   
-gunGroup.position.z = k * 0.14;   
-gunGroup.rotation.x = k * 0.28;   
+const k = Math.sin((state.recoilTimer / 0.14) \* Math.PI);   
+gunGroup.position.z = k \* 0.14;   
+gunGroup.rotation.x = k \* 0.28;   
 } else {   
 gunGroup.position.z = 0;   
 gunGroup.rotation.x = 0;   
 }   
-for (let i = tracers.length - 1; i >= 0; i--) {   
-const t = tracers[i];   
+for (let i = tracers.length - 1; i \>= 0; i--) {   
+const t = tracers\[i\];   
 t.life -= dt;   
-if (t.life <= 0) {   
+if (t.life \<= 0) {   
 scene.remove(t.line);   
 t.line.geometry.dispose();   
 t.line.material.dispose();   
@@ -1757,141 +1757,141 @@ t.line.material.opacity = t.life / t.maxLife;
   
 // Resource hit-scale timers   
 for (const r of resources) {   
-if (r.hitScaleTimer > 0) {   
+if (r.hitScaleTimer \> 0) {   
 r.hitScaleTimer -= dt;   
-if (r.hitScaleTimer <= 0 && r.mesh) r.mesh.scale.set(1, 1, 1);   
+if (r.hitScaleTimer \<= 0 && r.mesh) r.mesh.scale.set(1, 1, 1);   
 }   
 }   
   
 // Tool swing anim   
-if (state.swingTimer > 0) {   
+if (state.swingTimer \> 0) {   
 state.swingTimer = Math.max(0, state.swingTimer - dt);   
-toolGroup.rotation.x = -Math.sin((state.swingTimer / 0.22) * Math.PI) * 0.7;   
+toolGroup.rotation.x = -Math.sin((state.swingTimer / 0.22) \* Math.PI) \* 0.7;   
 } else {   
 toolGroup.rotation.x = 0;   
 }   
   
 // Campfire healing   
 for (const s of structures) {   
-if (s.type === 'fire' && Math.hypot(s.x - player.x, s.z - player.z) < s.r) {   
-state.hp = Math.min(100, state.hp + 4 * dt);   
+if (s.type === 'fire' && Math.hypot(s.x - player.x, s.z - player.z) \< s.r) {   
+state.hp = Math.min(100, state.hp + 4 \* dt);   
 }   
 }   
   
 // Wave spawning   
-if (state.zombiesLeftToSpawn > 0) {   
+if (state.zombiesLeftToSpawn \> 0) {   
 state.spawnTimer -= dt;   
-if (state.spawnTimer <= 0) {   
+if (state.spawnTimer \<= 0) {   
 spawnZombie();   
 state.zombiesLeftToSpawn--;   
-state.spawnTimer = Math.max(0.22, 0.45 - state.wave * 0.03);   
+state.spawnTimer = Math.max(0.22, 0.45 - state.wave \* 0.03);   
 }   
 } else if (zombies.length === 0) {   
 state.wave++;   
-state.zombiesLeftToSpawn = 12 + state.wave * 8;   
+state.zombiesLeftToSpawn = 12 + state.wave \* 8;   
 state.spawnTimer = 0.25;   
-showMsg('Wave ' + state.wave + ' incoming!');   
+showMsg('Wave ' + state.wave + ' incoming\!');   
 }   
   
 // Bloodstain 1-minute expiration & fade-out   
-for (let i = bloodStains.length - 1; i >= 0; i--) {   
-const s = bloodStains[i];   
+for (let i = bloodStains.length - 1; i \>= 0; i--) {   
+const s = bloodStains\[i\];   
 s.life -= dt;   
-if (s.life <= 0) {   
+if (s.life \<= 0) {   
 disposeBloodStain(s);   
 bloodStains.splice(i, 1);   
-} else if (s.life < BLOOD_STAIN_FADE_TIME) {   
-const op = 0.88 * (s.life / BLOOD_STAIN_FADE_TIME);   
+} else if (s.life \< BLOOD\_STAIN\_FADE\_TIME) {   
+const op = 0.88 \* (s.life / BLOOD\_STAIN\_FADE\_TIME);   
 for (const m of s.materials) m.opacity = op;   
 }   
 }   
   
 // Blood particles   
-for (let i = bloodParticles.length - 1; i >= 0; i--) {   
-const p = bloodParticles[i];   
+for (let i = bloodParticles.length - 1; i \>= 0; i--) {   
+const p = bloodParticles\[i\];   
 p.life -= dt;   
-if (p.life <= 0) {   
+if (p.life \<= 0) {   
 scene.remove(p.mesh);   
 p.mesh.material.dispose();   
 bloodParticles.splice(i, 1);   
 continue;   
 }   
-p.vy -= 14 * dt;   
-p.mesh.position.x += p.vx * dt;   
-p.mesh.position.y += p.vy * dt;   
-p.mesh.position.z += p.vz * dt;   
-if (p.mesh.position.y < 0.06) {   
+p.vy -= 14 \* dt;   
+p.mesh.position.x += p.vx \* dt;   
+p.mesh.position.y += p.vy \* dt;   
+p.mesh.position.z += p.vz \* dt;   
+if (p.mesh.position.y \< 0.06) {   
 p.mesh.position.y = 0.06;   
-p.vy *= -0.25; p.vx *= 0.65; p.vz *= 0.65;   
+p.vy \*= -0.25; p.vx \*= 0.65; p.vz \*= 0.65;   
 }   
-p.mesh.rotation.x += 5 * dt;   
-p.mesh.rotation.y += 4 * dt;   
+p.mesh.rotation.x += 5 \* dt;   
+p.mesh.rotation.y += 4 \* dt;   
 p.mesh.material.opacity = Math.max(0, Math.min(1, p.life / 0.3));   
 }   
   
 // Zombie AI   
-if (state.dmgCooldown > 0) state.dmgCooldown -= dt;   
+if (state.dmgCooldown \> 0) state.dmgCooldown -= dt;   
 for (const z of zombies) {   
 if (z.eyeGroup) z.eyeGroup.visible = isNight;   
-if (z.hitFlashTimer > 0) {   
+if (z.hitFlashTimer \> 0) {   
 z.hitFlashTimer -= dt;   
-if (z.hitFlashTimer <= 0 && z.baseEmissives) {   
+if (z.hitFlashTimer \<= 0 && z.baseEmissives) {   
 for (const entry of z.baseEmissives) entry.mat.emissive.setHex(entry.hex);   
 }   
 }   
   
 if (z.kbState === 'knockback') {   
-z.x += z.vx * dt; z.z += z.vz * dt;   
-z.vx *= Math.max(0, 1 - 1.8 * dt); z.vz *= Math.max(0, 1 - 1.8 * dt);   
-z.vy -= 18.0 * dt; z.y += z.vy * dt;   
-const tiltRate = Math.min(1, 6.2 * dt);   
-z.fallPitch += (z.targetPitch - z.fallPitch) * tiltRate;   
-z.fallRoll += (z.targetRoll - z.fallRoll) * tiltRate;   
-z.facing += z.kbSpin * dt;   
-z.kbSpin *= Math.max(0, 1 - 2.5 * dt);   
+z.x += z.vx \* dt; z.z += z.vz \* dt;   
+z.vx \*= Math.max(0, 1 - 1.8 \* dt); z.vz \*= Math.max(0, 1 - 1.8 \* dt);   
+z.vy -= 18.0 \* dt; z.y += z.vy \* dt;   
+const tiltRate = Math.min(1, 6.2 \* dt);   
+z.fallPitch += (z.targetPitch - z.fallPitch) \* tiltRate;   
+z.fallRoll += (z.targetRoll - z.fallRoll) \* tiltRate;   
+z.facing += z.kbSpin \* dt;   
+z.kbSpin \*= Math.max(0, 1 - 2.5 \* dt);   
 resolveUnitCollisions(z, z.r, z);   
-if (z.y <= 0) {   
-z.y = 0; z.vy = 0; z.vx *= 0.25; z.vz *= 0.25;   
+if (z.y \<= 0) {   
+z.y = 0; z.vy = 0; z.vx \*= 0.25; z.vz \*= 0.25;   
 z.kbState = 'down'; z.kbTimer = 0.65;   
 z.fallPitch = z.targetPitch; z.fallRoll = z.targetRoll; z.kbSpin = 0;   
 }   
 const tiltAngle = Math.min(Math.PI / 2, Math.hypot(z.fallPitch, z.fallRoll));   
-z.mesh.position.set(z.x, z.y + 0.28 * Math.sin(tiltAngle), z.z);   
+z.mesh.position.set(z.x, z.y + 0.28 \* Math.sin(tiltAngle), z.z);   
 z.mesh.rotation.y = z.facing; z.mesh.rotation.x = z.fallPitch; z.mesh.rotation.z = z.fallRoll;   
 if (z.hpBarGroup) z.hpBarGroup.lookAt(camera.position);   
 continue;   
 } else if (z.kbState === 'down') {   
-z.x += z.vx * dt; z.z += z.vz * dt;   
-z.vx *= Math.max(0, 1 - 8.0 * dt); z.vz *= Math.max(0, 1 - 8.0 * dt);   
+z.x += z.vx \* dt; z.z += z.vz \* dt;   
+z.vx \*= Math.max(0, 1 - 8.0 \* dt); z.vz \*= Math.max(0, 1 - 8.0 \* dt);   
 resolveUnitCollisions(z, z.r, z);   
 z.kbTimer -= dt;   
 z.mesh.position.set(z.x, 0.28, z.z);   
 z.mesh.rotation.y = z.facing; z.mesh.rotation.x = z.fallPitch; z.mesh.rotation.z = z.fallRoll;   
 if (z.hpBarGroup) z.hpBarGroup.lookAt(camera.position);   
-if (z.kbTimer <= 0) { z.kbState = 'recover'; z.kbTimer = 0; z.kbDuration = 0.75; }   
+if (z.kbTimer \<= 0) { z.kbState = 'recover'; z.kbTimer = 0; z.kbDuration = 0.75; }   
 continue;   
 } else if (z.kbState === 'recover') {   
 z.kbTimer += dt;   
 const p = Math.min(1, z.kbTimer / z.kbDuration);   
 const ease = 1 - Math.pow(1 - p, 3);   
-z.fallPitch = z.targetPitch * (1 - ease);   
-z.fallRoll = z.targetRoll * (1 - ease);   
+z.fallPitch = z.targetPitch \* (1 - ease);   
+z.fallRoll = z.targetRoll \* (1 - ease);   
 const tiltAngle = Math.min(Math.PI / 2, Math.hypot(z.fallPitch, z.fallRoll));   
-z.mesh.position.set(z.x, 0.28 * Math.sin(tiltAngle), z.z);   
+z.mesh.position.set(z.x, 0.28 \* Math.sin(tiltAngle), z.z);   
 z.mesh.rotation.y = z.facing; z.mesh.rotation.x = z.fallPitch; z.mesh.rotation.z = z.fallRoll;   
 if (z.hpBarGroup) z.hpBarGroup.lookAt(camera.position);   
-if (p >= 1) {   
+if (p \>= 1) {   
 z.kbState = 'none'; z.fallPitch = 0; z.fallRoll = 0;   
 z.targetPitch = -Math.PI / 2; z.targetRoll = 0; z.kbSpin = 0; z.y = 0;   
 z.mesh.rotation.x = 0; z.mesh.rotation.z = 0;   
 z.mesh.position.set(z.x, 0, z.z);   
 const ldx = player.x - z.x, ldz = player.z - z.z;   
 const ldist = Math.hypot(ldx, ldz) || 1;   
-if (ldist < 8.5 && hasLineOfSight(z.x, z.z, player.x, player.z)) {   
+if (ldist \< 8.5 && hasLineOfSight(z.x, z.z, player.x, player.z)) {   
 z.alerted = true; z.loseSightTimer = 4.0; z.facing = Math.atan2(ldx, ldz);   
 z.kbState = 'lunge'; z.lungeTimer = 0; z.lungeDuration = 0.34;   
-const lungeSpeed = Math.min(13.5, Math.max(7.5, ldist * 3.0));   
-z.lungeVx = (ldx / ldist) * lungeSpeed; z.lungeVz = (ldz / ldist) * lungeSpeed;   
+const lungeSpeed = Math.min(13.5, Math.max(7.5, ldist \* 3.0));   
+z.lungeVx = (ldx / ldist) \* lungeSpeed; z.lungeVz = (ldz / ldist) \* lungeSpeed;   
 z.lungeHasHit = false;   
 }   
 }   
@@ -1899,23 +1899,23 @@ continue;
 } else if (z.kbState === 'lunge') {   
 z.lungeTimer += dt;   
 const p = Math.min(1, z.lungeTimer / (z.lungeDuration || 0.34));   
-z.x += z.lungeVx * dt; z.z += z.lungeVz * dt;   
-z.lungeVx *= Math.max(0, 1 - 1.2 * dt); z.lungeVz *= Math.max(0, 1 - 1.2 * dt);   
+z.x += z.lungeVx \* dt; z.z += z.lungeVz \* dt;   
+z.lungeVx \*= Math.max(0, 1 - 1.2 \* dt); z.lungeVz \*= Math.max(0, 1 - 1.2 \* dt);   
 resolveUnitCollisions(z, z.r, z);   
-const hopY = Math.sin(p * Math.PI) * 0.42;   
-const lungePitch = Math.sin(p * Math.PI) * 0.48;   
+const hopY = Math.sin(p \* Math.PI) \* 0.42;   
+const lungePitch = Math.sin(p \* Math.PI) \* 0.48;   
 z.mesh.position.set(z.x, hopY, z.z);   
 z.mesh.rotation.y = z.facing; z.mesh.rotation.x = lungePitch; z.mesh.rotation.z = 0;   
 if (z.hpBarGroup) z.hpBarGroup.lookAt(camera.position);   
 const lungeDist = Math.hypot(player.x - z.x, player.z - z.z);   
-if (!z.lungeHasHit && state.dmgCooldown <= 0 && lungeDist < 1.85 && hasLineOfSight(z.x, z.z, player.x, player.z)) {   
+if (\!z.lungeHasHit && state.dmgCooldown \<= 0 && lungeDist \< 1.85 && hasLineOfSight(z.x, z.z, player.x, player.z)) {   
 z.lungeHasHit = true;   
 state.hp -= (isNight ? 18 : 12);   
 state.dmgCooldown = 0.85;   
-showMsg('Zombie lunged at you! -12 HP');   
-if (state.hp <= 0) { triggerGameOver(); break; }   
+showMsg('Zombie lunged at you\! -12 HP');   
+if (state.hp \<= 0) { triggerGameOver(); break; }   
 }   
-if (p >= 1) {   
+if (p \>= 1) {   
 z.kbState = 'none'; z.lungeTimer = 0; z.lungeVx = 0; z.lungeVz = 0;   
 z.mesh.rotation.x = 0; z.mesh.position.set(z.x, 0, z.z);   
 }   
@@ -1923,88 +1923,43 @@ continue;
 }   
   
 const distToPlayerAudio = Math.hypot(player.x - z.x, player.z - z.z);   
-if (z.alertSfxCooldown > 0) z.alertSfxCooldown -= dt;   
-z.moanTimer = (z.moanTimer !== undefined ? z.moanTimer : 3.0) - dt;   
-if (z.moanTimer <= 0) {   
-if (distToPlayerAudio < 28) playZombieMoan(distToPlayerAudio);   
-z.moanTimer = 4.5 + Math.random() * 6.5;   
+if (z.alertSfxCooldown \> 0) z.alertSfxCooldown -= dt;   
+z.moanTimer = (z.moanTimer \!== undefined ? z.moanTimer : 3.0) - dt;   
+if (z.moanTimer \<= 0) {   
+if (distToPlayerAudio \< 28) playZombieMoan(distToPlayerAudio);   
+z.moanTimer = 4.5 + Math.random() \* 6.5;   
 }   
   
 const seesPlayer = canZombieSeePlayer(z);   
 if (seesPlayer) {   
-if (!z.alerted && z.alertSfxCooldown <= 0) {   
+if (\!z.alerted && z.alertSfxCooldown \<= 0) {   
 playZombieAlert(distToPlayerAudio);   
 z.alertSfxCooldown = 3.5;   
 }   
 z.alerted = true; z.loseSightTimer = 4.0;   
 } else if (z.alerted) {   
 z.loseSightTimer -= dt;   
-if (z.loseSightTimer <= 0) z.alerted = false;   
+if (z.loseSightTimer \<= 0) z.alerted = false;   
 }   
   
 const dx = player.x - z.x, dz = player.z - z.z;   
 const dist = Math.hypot(dx, dz) || 1;   
 if (z.alerted) {   
-if (dist > PLAYER_RADIUS + z.r + 0.15) {   
-z.x += (dx / dist) * z.speed * dt;   
-z.z += (dz / dist) * z.speed * dt;   
+if (dist \> PLAYER\_RADIUS + z.r + 0.15) {   
+z.x += (dx / dist) \* z.speed \* dt;   
+z.z += (dz / dist) \* z.speed \* dt;   
 }   
 z.facing = Math.atan2(dx, dz);   
 } else {   
 z.wanderTimer -= dt;   
-if (z.wanderTimer <= 0) {   
-z.wanderAngle += (Math.random() - 0.5) * 2.2;   
-z.wanderTimer = 2.0 + Math.random() * 2.5;   
+if (z.wanderTimer \<= 0) {   
+z.wanderAngle += (Math.random() - 0.5) \* 2.2;   
+z.wanderTimer = 2.0 + Math.random() \* 2.5;   
 }   
-const patrolSpeed = z.speed * 0.32;   
-z.x += Math.sin(z.wanderAngle) * patrolSpeed * dt;   
-z.z += Math.cos(z.wanderAngle) * patrolSpeed * dt;   
+const patrolSpeed = z.speed \* 0.32;   
+z.x += Math.sin(z.wanderAngle) \* patrolSpeed \* dt;   
+z.z += Math.cos(z.wanderAngle) \* patrolSpeed \* dt;   
 z.facing = z.wanderAngle;   
 }   
   
-resolveUnitCollisions(z, z.r, z);   
-let attackPitch = 0, attackThrust = 0;   
-if (z.attackAnimTimer > 0) {   
-z.attackAnimTimer = Math.max(0, z.attackAnimTimer - dt);   
-const ap = Math.sin((z.attackAnimTimer / 0.28) * Math.PI);   
-attackPitch = ap * 0.42; attackThrust = ap * 0.35;   
-}   
-z.mesh.position.set(z.x + Math.sin(z.facing) * attackThrust, 0, z.z + Math.cos(z.facing) * attackThrust);   
-z.mesh.rotation.y = z.facing; z.mesh.rotation.x = attackPitch;   
-if (z.hpBarGroup) z.hpBarGroup.lookAt(camera.position);   
-  
-const postDist = Math.hypot(player.x - z.x, player.z - z.z);   
-if (z.alerted && seesPlayer && postDist < 1.65 && state.dmgCooldown <= 0) {   
-z.attackAnimTimer = 0.28;   
-state.hp -= 12;   
-state.dmgCooldown = 0.85;   
-showMsg('Zombie hit you! -12 HP');   
-if (state.hp <= 0) { triggerGameOver(); break; }   
-}   
-}   
-  
-updateHUD();   
-}   
-  
-camera.position.set(player.x, player.y, player.z);   
-camera.rotation.order = 'YXZ';   
-camera.rotation.y = state.yaw;   
-camera.rotation.x = state.pitch;   
-renderer.render(scene, camera);   
-}   
-animate();   
-}   
-  
-ensureThreeLoaded().then(ok => {   
-if (!ok) {   
-showLoadError('Could not load Three.js from the CDN. Make sure you have an active internet connection and open this HTML file directly in a browser (not inside Google Drive preview).');   
-return;   
-}   
-try { initGame(); } catch (err) {   
-showLoadError('Game initialization error: ' + (err && err.message ? err.message : String(err)));   
-}   
-});   
-})();   
-</script>   
-</body>   
-</html>
+[Truncated "7 Days (with Lantern).html": showing chars 0..79980 of 81538 (truncated=true, totalChars=81538, nextOffset=79980). Pass {offset: 79980} to file.read() for the next page.]
